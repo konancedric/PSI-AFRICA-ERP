@@ -1,0 +1,3612 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ERP Ops PSI Africa - Immigration & Mobilité</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            background: white;
+            min-height: 100vh;
+            box-shadow: 0 0 30px rgba(0,0,0,0.1);
+        }
+
+        .header {
+            background: linear-gradient(135deg, #2c3e50 0%, #34495e 100%);
+            color: white;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+        }
+
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .nav-tabs {
+            background: #ecf0f1;
+            padding: 0;
+            display: flex;
+            border-bottom: 1px solid #bdc3c7;
+        }
+
+        .nav-tab {
+            padding: 1rem 1.5rem;
+            background: none;
+            border: none;
+            cursor: pointer;
+            font-weight: 500;
+            transition: all 0.3s;
+            border-bottom: 3px solid transparent;
+        }
+
+        .nav-tab.active {
+            background: white;
+            border-bottom-color: #3498db;
+            color: #3498db;
+        }
+
+        .nav-tab:hover {
+            background: #d5dbdb;
+        }
+
+        .content {
+            padding: 2rem;
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        .card {
+            background: white;
+            border-radius: 8px;
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            border: 1px solid #ecf0f1;
+        }
+
+        .card-header {
+            font-size: 1.2rem;
+            font-weight: bold;
+            margin-bottom: 1rem;
+            color: #2c3e50;
+            border-bottom: 2px solid #3498db;
+            padding-bottom: 0.5rem;
+        }
+
+        .form-group {
+            margin-bottom: 1rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+            color: #2c3e50;
+        }
+
+        .form-group input, .form-group select, .form-group textarea {
+            width: 100%;
+            padding: 0.75rem;
+            border: 1px solid #bdc3c7;
+            border-radius: 4px;
+            font-size: 1rem;
+        }
+
+        .form-group input:focus, .form-group select:focus, .form-group textarea:focus {
+            outline: none;
+            border-color: #3498db;
+            box-shadow: 0 0 0 2px rgba(52, 152, 219, 0.2);
+        }
+
+        .btn {
+            padding: 0.75rem 1.5rem;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: 500;
+            transition: all 0.3s;
+            margin: 0.25rem;
+        }
+
+        .btn-primary {
+            background: #3498db;
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: #2980b9;
+        }
+
+        .btn-success {
+            background: #27ae60;
+            color: white;
+        }
+
+        .btn-success:hover {
+            background: #229954;
+        }
+
+        .btn-warning {
+            background: #f39c12;
+            color: white;
+        }
+
+        .btn-warning:hover {
+            background: #e67e22;
+        }
+
+        .btn-danger {
+            background: #e74c3c;
+            color: white;
+        }
+
+        .btn-danger:hover {
+            background: #c0392b;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .grid-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+        }
+
+        .visa-option {
+            border: 2px solid #ecf0f1;
+            border-radius: 8px;
+            padding: 1.5rem;
+            margin-bottom: 1rem;
+            transition: all 0.3s;
+            cursor: pointer;
+        }
+
+        .visa-option:hover {
+            border-color: #3498db;
+            box-shadow: 0 4px 15px rgba(52, 152, 219, 0.2);
+        }
+
+        .visa-option.eligible {
+            border-color: #27ae60;
+            background: rgba(39, 174, 96, 0.05);
+        }
+
+        .visa-option.not-eligible {
+            border-color: #e74c3c;
+            background: rgba(231, 76, 60, 0.05);
+        }
+
+        .eligibility-score {
+            float: right;
+            font-weight: bold;
+            font-size: 1.2rem;
+        }
+
+        .eligible .eligibility-score {
+            color: #27ae60;
+        }
+
+        .not-eligible .eligibility-score {
+            color: #e74c3c;
+        }
+
+        .checklist {
+            list-style: none;
+        }
+
+        .checklist li {
+            padding: 0.5rem 0;
+            border-bottom: 1px solid #ecf0f1;
+        }
+
+        .checklist li:before {
+            content: "✓";
+            color: #27ae60;
+            margin-right: 0.5rem;
+            font-weight: bold;
+        }
+
+        .checklist .optional:before {
+            content: "○";
+            color: #f39c12;
+        }
+
+        .checklist .missing:before {
+            content: "✗";
+            color: #e74c3c;
+        }
+
+        .timeline {
+            position: relative;
+            padding-left: 2rem;
+        }
+
+        .timeline:before {
+            content: '';
+            position: absolute;
+            left: 0.5rem;
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background: #bdc3c7;
+        }
+
+        .timeline-item {
+            position: relative;
+            margin-bottom: 1.5rem;
+        }
+
+        .timeline-item:before {
+            content: '';
+            position: absolute;
+            left: -1.5rem;
+            top: 0.5rem;
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: #bdc3c7;
+        }
+
+        .timeline-item.completed:before {
+            background: #27ae60;
+        }
+
+        .timeline-item.current:before {
+            background: #3498db;
+        }
+
+        .dossier-status {
+            padding: 0.25rem 0.75rem;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: 500;
+        }
+
+        .status-nouveau {
+            background: #ecf0f1;
+            color: #2c3e50;
+        }
+
+        .status-en-cours {
+            background: rgba(52, 152, 219, 0.2);
+            color: #2980b9;
+        }
+
+        .status-attente {
+            background: rgba(243, 156, 18, 0.2);
+            color: #e67e22;
+        }
+
+        .status-approuve {
+            background: rgba(39, 174, 96, 0.2);
+            color: #229954;
+        }
+
+        .status-refuse {
+            background: rgba(231, 76, 60, 0.2);
+            color: #c0392b;
+        }
+
+        .table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 1rem;
+        }
+
+        .table th, .table td {
+            padding: 0.75rem;
+            text-align: left;
+            border-bottom: 1px solid #ecf0f1;
+        }
+
+        .table th {
+            background: #f8f9fa;
+            font-weight: 500;
+            color: #2c3e50;
+        }
+
+        .table tr:hover {
+            background: #f8f9fa;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        .stat-card {
+            background: linear-gradient(135deg, #3498db, #2980b9);
+            color: white;
+            padding: 1.5rem;
+            border-radius: 8px;
+            text-align: center;
+        }
+
+        .stat-card h3 {
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-card.success {
+            background: linear-gradient(135deg, #27ae60, #229954);
+        }
+
+        .stat-card.warning {
+            background: linear-gradient(135deg, #f39c12, #e67e22);
+        }
+
+        .stat-card.danger {
+            background: linear-gradient(135deg, #e74c3c, #c0392b);
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5);
+            z-index: 1000;
+        }
+
+        .modal-content {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: white;
+            padding: 2rem;
+            border-radius: 8px;
+            max-width: 800px;
+            width: 90%;
+            max-height: 90%;
+            overflow-y: auto;
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+            padding-bottom: 1rem;
+            border-bottom: 1px solid #ecf0f1;
+        }
+
+        .close {
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: #bdc3c7;
+        }
+
+        .close:hover {
+            color: #e74c3c;
+        }
+
+        .alert {
+            padding: 1rem;
+            border-radius: 4px;
+            margin-bottom: 1rem;
+        }
+
+        .alert-success {
+            background: rgba(39, 174, 96, 0.1);
+            border: 1px solid rgba(39, 174, 96, 0.3);
+            color: #229954;
+        }
+
+        .alert-danger {
+            background: rgba(231, 76, 60, 0.1);
+            border: 1px solid rgba(231, 76, 60, 0.3);
+            color: #c0392b;
+        }
+
+        .alert-warning {
+            background: rgba(243, 156, 18, 0.1);
+            border: 1px solid rgba(243, 156, 18, 0.3);
+            color: #e67e22;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+        }
+
+        .courrier-content {
+            display: none;
+        }
+
+        .courrier-content.active {
+            display: block;
+        }
+
+        .copy-success {
+            background: rgba(39, 174, 96, 0.1) !important;
+            border-color: rgba(39, 174, 96, 0.3) !important;
+            transition: all 0.3s;
+        }
+
+        .profil-section {
+            display: none;
+        }
+
+        .profil-section.active {
+            display: block;
+        }
+
+        .score-bar {
+            width: 100%;
+            height: 20px;
+            background: #ecf0f1;
+            border-radius: 10px;
+            overflow: hidden;
+            margin: 0.5rem 0;
+        }
+
+        .score-fill {
+            height: 100%;
+            border-radius: 10px;
+            transition: width 0.8s ease;
+        }
+
+        .score-fill.vert { background: linear-gradient(90deg, #27ae60, #2ecc71); }
+        .score-fill.orange { background: linear-gradient(90deg, #f39c12, #e67e22); }
+        .score-fill.rouge { background: linear-gradient(90deg, #e74c3c, #c0392b); }
+
+        .verdict-badge {
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-weight: bold;
+            text-align: center;
+            margin: 1rem 0;
+        }
+
+        .verdict-favorable {
+            background: rgba(39, 174, 96, 0.15);
+            color: #27ae60;
+            border: 2px solid #27ae60;
+        }
+
+        .verdict-mitige {
+            background: rgba(243, 156, 18, 0.15);
+            color: #f39c12;
+            border: 2px solid #f39c12;
+        }
+
+        .verdict-defavorable {
+            background: rgba(231, 76, 60, 0.15);
+            color: #e74c3c;
+            border: 2px solid #e74c3c;
+        }
+
+        .amelioration-item {
+            background: rgba(52, 152, 219, 0.05);
+            border-left: 4px solid #3498db;
+            padding: 1rem;
+            margin: 0.5rem 0;
+            border-radius: 0 4px 4px 0;
+        }
+
+        .checklist-section {
+            background: #f8f9fa;
+            border-radius: 8px;
+            padding: 1rem;
+            margin: 1rem 0;
+        }
+
+        .checklist-obligatoire {
+            color: #e74c3c;
+            font-weight: bold;
+        }
+
+        .checklist-optionnel {
+            color: #3498db;
+        }
+
+        @media (max-width: 768px) {
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+            
+            .grid-2 {
+                grid-template-columns: 1fr;
+            }
+            
+            .nav-tabs {
+                flex-wrap: wrap;
+            }
+            
+            .nav-tab {
+                flex: 1;
+                min-width: 120px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <div class="logo">🌍 ERP Ops PSI Africa</div>
+            <div class="user-info">
+                <span id="currentUser">Admin - Bingerville, CI</span>
+                <button class="btn btn-primary" onclick="logout()">Déconnexion</button>
+            </div>
+        </div>
+
+        <div class="nav-tabs">
+            <button class="nav-tab active" onclick="showTab('dashboard')">📊 Dashboard</button>
+            <button class="nav-tab" onclick="showTab('clients')">👥 Clients</button>
+            <button class="nav-tab" onclick="showTab('dossiers')">📁 Dossiers</button>
+            <button class="nav-tab" onclick="showTab('profilage')">🎯 Profilage Visa</button>
+            <button class="nav-tab" onclick="showTab('regles')">⚙️ Règles Visa</button>
+            <button class="nav-tab" onclick="showTab('relances')">📢 Relances</button>
+        </div>
+
+        <div class="content">
+            <!-- Dashboard Tab -->
+            <div id="dashboard" class="tab-content active">
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <h3 id="totalClients">127</h3>
+                        <p>Clients Actifs</p>
+                    </div>
+                    <div class="stat-card success">
+                        <h3 id="dossiersApprouves">45</h3>
+                        <p>Visas Approuvés</p>
+                    </div>
+                    <div class="stat-card warning">
+                        <h3 id="dossiersEnCours">23</h3>
+                        <p>En Traitement</p>
+                    </div>
+                    <div class="stat-card danger">
+                        <h3 id="relancesEnAttente">8</h3>
+                        <p>Relances Dues</p>
+                    </div>
+                </div>
+
+                <div class="grid-2">
+                    <div class="card">
+                        <div class="card-header">📈 Statistiques par Pays</div>
+                        <canvas id="chartPays" width="400" height="300"></canvas>
+                        <div style="margin-top: 1rem;">
+                            <div><strong>Schengen:</strong> 35% (45 dossiers)</div>
+                            <div><strong>USA:</strong> 25% (32 dossiers)</div>
+                            <div><strong>Canada:</strong> 20% (26 dossiers)</div>
+                            <div><strong>Chine:</strong> 12% (15 dossiers)</div>
+                            <div><strong>Maroc:</strong> 8% (10 dossiers)</div>
+                        </div>
+                    </div>
+                    
+                    <div class="card">
+                        <div class="card-header">🚨 Alertes & Actions Urgentes</div>
+                        <div class="alert alert-warning">
+                            <strong>RDV TLS à confirmer:</strong> 3 clients (délai expiré dans 2j)
+                        </div>
+                        <div class="alert alert-danger">
+                            <strong>Pièces manquantes:</strong> 5 dossiers bloqués
+                        </div>
+                        <div class="alert alert-success">
+                            <strong>Nouveau visa approuvé:</strong> Mme KOUASSI - Schengen C
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">📋 Dossiers Récents</div>
+                    <table class="table">
+                        <thead>
+                            <tr>
+                                <th>Client</th>
+                                <th>Pays</th>
+                                <th>Type</th>
+                                <th>Statut</th>
+                                <th>Dernière MAJ</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="recentDossiers">
+                            <!-- Populated by JavaScript -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Clients Tab -->
+            <div id="clients" class="tab-content">
+                <div class="card">
+                    <div class="card-header">
+                        👥 Gestion des Clients
+                        <button class="btn btn-primary" style="float: right;" onclick="showModal('clientModal')">➕ Nouveau Client</button>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>🔍 Rechercher un client:</label>
+                        <input type="text" id="searchClient" placeholder="Nom, email, téléphone..." onkeyup="filterClients()">
+                    </div>
+
+                    <table class="table">
+                        <thead>
+                            <tr>
+                                <th>Nom Complet</th>
+                                <th>Pays/Ville</th>
+                                <th>Email</th>
+                                <th>Téléphone</th>
+                                <th>Dossiers</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="clientsTable">
+                            <!-- Populated by JavaScript -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Dossiers Tab -->
+            <div id="dossiers" class="tab-content">
+                <div class="card">
+                    <div class="card-header">
+                        📁 Suivi des Dossiers
+                        <button class="btn btn-success" style="float: right;" onclick="showModal('dossierModal')">➕ Nouveau Dossier</button>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Filtrer par statut:</label>
+                            <select id="filterStatus" onchange="filterDossiers()">
+                                <option value="">Tous</option>
+                                <option value="nouveau">Nouveau</option>
+                                <option value="en-cours">En cours</option>
+                                <option value="attente">En attente</option>
+                                <option value="approuve">Approuvé</option>
+                                <option value="refuse">Refusé</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Filtrer par pays:</label>
+                            <select id="filterPays" onchange="filterDossiers()">
+                                <option value="">Tous</option>
+                                <option value="Schengen">Schengen</option>
+                                <option value="USA">USA</option>
+                                <option value="Canada">Canada</option>
+                                <option value="Chine">Chine</option>
+                                <option value="Maroc">Maroc</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <table class="table">
+                        <thead>
+                            <tr>
+                                <th>Réf</th>
+                                <th>Client</th>
+                                <th>Destination</th>
+                                <th>Type</th>
+                                <th>Statut</th>
+                                <th>Date Création</th>
+                                <th>RDV/Échéance</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="dossiersTable">
+                            <!-- Populated by JavaScript -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Profilage Tab -->
+            <div id="profilage" class="tab-content">
+                <div class="card">
+                    <div class="card-header">🎯 Profilage & Éligibilité Visa Avancé</div>
+                    
+                    <div class="form-group">
+                        <label>Sélectionner un client:</label>
+                        <select id="profilageClient" onchange="chargerProfilClient()">
+                            <option value="">Choisir un client...</option>
+                        </select>
+                        <button class="btn btn-primary" style="float: right;" onclick="showModal('profilCompletModal')">👤 Saisir Profil Complet</button>
+                    </div>
+
+                    <div id="eligibilityResults" style="display: none;">
+                        <div class="grid-2">
+                            <div class="card">
+                                <div class="card-header">🌍 Destination & Type de Visa</div>
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label>Destination:</label>
+                                        <select id="destinationVisa" onchange="updateTypesVisa()">
+                                            <option value="">Choisir...</option>
+                                            <optgroup label="🇪🇺 Europe/Schengen">
+                                                <option value="France">France</option>
+                                                <option value="Belgique">Belgique</option>
+                                                <option value="Espagne">Espagne</option>
+                                                <option value="Portugal">Portugal</option>
+                                                <option value="Suisse">Suisse</option>
+                                                <option value="Pologne">Pologne</option>
+                                                <option value="Allemagne">Allemagne</option>
+                                                <option value="Luxembourg">Luxembourg</option>
+                                                <option value="Italie">Italie</option>
+                                                <option value="Autriche">Autriche</option>
+                                                <option value="Suède">Suède</option>
+                                                <option value="Norvège">Norvège</option>
+                                                <option value="Finlande">Finlande</option>
+                                                <option value="Lituanie">Lituanie</option>
+                                                <option value="Islande">Islande</option>
+                                            </optgroup>
+                                            <optgroup label="🌏 Asie & Moyen-Orient">
+                                                <option value="Chine">Chine</option>
+                                                <option value="Dubai">Dubai (É.A.U.)</option>
+                                                <option value="Singapour">Singapour</option>
+                                                <option value="Japon">Japon</option>
+                                            </optgroup>
+                                            <optgroup label="🌎 Amériques & Océanie">
+                                                <option value="Canada">Canada</option>
+                                                <option value="USA">USA</option>
+                                                <option value="Bresil">Brésil</option>
+                                                <option value="Australie">Australie</option>
+                                                <option value="Nouvelle-Zelande">Nouvelle-Zélande</option>
+                                            </optgroup>
+                                            <optgroup label="🌍 Afrique">
+                                                <option value="Maroc">Maroc</option>
+                                                <option value="Egypte">Égypte</option>
+                                                <option value="Afrique du Sud">Afrique du Sud</option>
+                                                <option value="Tanzanie">Tanzanie</option>
+                                            </optgroup>
+                                        </select>
+                                    </div>
+                                    <div class="form-group">
+                                        <label>Type de visa:</label>
+                                        <select id="typeVisa">
+                                            <option value="">D'abord choisir destination...</option>
+                                        </select>
+                                    </div>
+                                </div>
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label>Durée prévue (jours):</label>
+                                        <input type="number" id="dureePrevue" value="14" min="1" max="365">
+                                    </div>
+                                    <div class="form-group">
+                                        <label>Période voyage:</label>
+                                        <input type="month" id="periodeVoyage" value="2025-12">
+                                    </div>
+                                </div>
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label>Hébergement:</label>
+                                        <select id="hebergement">
+                                            <option value="hotel">Hôtel</option>
+                                            <option value="invitation">Invitation/Famille</option>
+                                            <option value="location">Location</option>
+                                        </select>
+                                    </div>
+                                    <div class="form-group">
+                                        <label>Assurance voyage:</label>
+                                        <select id="assuranceVoyage">
+                                            <option value="false">Non souscrite</option>
+                                            <option value="true">Souscrite</option>
+                                        </select>
+                                    </div>
+                                </div>
+                                <button class="btn btn-success" onclick="lancerProfilageAvance()">🎯 Analyser Éligibilité</button>
+                            </div>
+
+                            <div class="card">
+                                <div class="card-header">📊 Aperçu Profil Client</div>
+                                <div id="aperçuProfil">
+                                    <p><em>Sélectionnez un client pour voir son profil</em></p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div id="resultatsProfilage" style="display: none;">
+                            <!-- Résultats du profilage avancé -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Règles Visa Tab -->
+            <div id="regles" class="tab-content">
+                <div class="card">
+                    <div class="card-header">
+                        ⚙️ Configuration des Règles Visa
+                        <button class="btn btn-primary" style="float: right;" onclick="showModal('regleModal')">➕ Nouvelle Règle</button>
+                    </div>
+                    
+                    <div class="grid">
+                        <div class="card">
+                            <div class="card-header">🇪🇺 Schengen</div>
+                            <ul>
+                                <li><strong>Tourisme C:</strong> 5 règles actives</li>
+                                <li><strong>Affaires C:</strong> 4 règles actives</li>
+                                <li><strong>Études D:</strong> 6 règles actives</li>
+                            </ul>
+                            <button class="btn btn-warning">Éditer</button>
+                        </div>
+                        
+                        <div class="card">
+                            <div class="card-header">🇺🇸 USA</div>
+                            <ul>
+                                <li><strong>B1/B2:</strong> 7 règles actives</li>
+                                <li><strong>F-1:</strong> 8 règles actives</li>
+                                <li><strong>J-1:</strong> 5 règles actives</li>
+                            </ul>
+                            <button class="btn btn-warning">Éditer</button>
+                        </div>
+                        
+                        <div class="card">
+                            <div class="card-header">🇨🇦 Canada</div>
+                            <ul>
+                                <li><strong>Visiteur:</strong> 6 règles actives</li>
+                                <li><strong>Études:</strong> 9 règles actives</li>
+                                <li><strong>Travail:</strong> 7 règles actives</li>
+                            </ul>
+                            <button class="btn btn-warning">Éditer</button>
+                        </div>
+                        
+                        <div class="card">
+                            <div class="card-header">🇨🇳 Chine</div>
+                            <ul>
+                                <li><strong>L (Tourisme):</strong> 4 règles actives</li>
+                                <li><strong>M (Affaires):</strong> 5 règles actives</li>
+                                <li><strong>X (Études):</strong> 6 règles actives</li>
+                            </ul>
+                            <button class="btn btn-warning">Éditer</button>
+                        </div>
+                        
+                        <div class="card">
+                            <div class="card-header">🇲🇦 Maroc</div>
+                            <ul>
+                                <li><strong>Court séjour:</strong> 4 règles actives</li>
+                                <li><strong>Long séjour:</strong> 5 règles actives</li>
+                            </ul>
+                            <button class="btn btn-warning">Éditer</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Relances Tab -->
+            <div id="relances" class="tab-content">
+                <div class="card">
+                    <div class="card-header">📢 Système de Relances</div>
+                    
+                    <div class="alert alert-warning">
+                        <strong>8 relances programmées</strong> pour les prochaines 48h
+                    </div>
+
+                    <table class="table">
+                        <thead>
+                            <tr>
+                                <th>Client</th>
+                                <th>Dossier</th>
+                                <th>Type Relance</th>
+                                <th>Date Prévue</th>
+                                <th>Statut</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="relancesTable">
+                            <!-- Populated by JavaScript -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modals -->
+    <!-- Client Modal -->
+    <div id="clientModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>➕ Nouveau Client</h2>
+                <span class="close" onclick="hideModal('clientModal')">&times;</span>
+            </div>
+            
+            <form onsubmit="saveClient(event)">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Prénom:</label>
+                        <input type="text" id="clientPrenom" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Nom:</label>
+                        <input type="text" id="clientNom" required>
+                    </div>
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Email:</label>
+                        <input type="email" id="clientEmail" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Téléphone:</label>
+                        <input type="tel" id="clientTelephone" required>
+                    </div>
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Pays de Résidence:</label>
+                        <select id="clientPaysResidence" required>
+                            <option value="">Choisir...</option>
+                            <option value="CI">Côte d'Ivoire</option>
+                            <option value="SN">Sénégal</option>
+                            <option value="CM">Cameroun</option>
+                            <option value="CD">RD Congo</option>
+                            <option value="MA">Maroc</option>
+                            <option value="TN">Tunisie</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Ville de Résidence:</label>
+                        <input type="text" id="clientVilleResidence" required>
+                    </div>
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Revenus Mensuels (FCFA):</label>
+                        <input type="number" id="clientRevenus" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Situation Professionnelle:</label>
+                        <select id="clientSituationPro" required>
+                            <option value="">Choisir...</option>
+                            <option value="salarie">Salarié</option>
+                            <option value="fonctionnaire">Fonctionnaire</option>
+                            <option value="entrepreneur">Entrepreneur</option>
+                            <option value="etudiant">Étudiant</option>
+                            <option value="retraite">Retraité</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label>Solde Bancaire Moyen 6 mois (FCFA):</label>
+                    <input type="number" id="clientSoldeBancaire" required>
+                </div>
+                
+                <div style="text-align: right; margin-top: 1.5rem;">
+                    <button type="button" class="btn btn-secondary" onclick="hideModal('clientModal')">Annuler</button>
+                    <button type="submit" class="btn btn-primary">Enregistrer</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Dossier Detail Modal -->
+    <div id="dossierDetailModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="dossierTitle">📁 Détail du Dossier</h2>
+                <span class="close" onclick="hideModal('dossierDetailModal')">&times;</span>
+            </div>
+            
+            <div id="dossierDetailContent">
+                <!-- Populated by JavaScript -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Visa Options Modal -->
+    <div id="visaOptionsModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>🎯 Options de Visa Disponibles</h2>
+                <span class="close" onclick="hideModal('visaOptionsModal')">&times;</span>
+            </div>
+            
+            <div id="visaOptionsContent">
+                <!-- Populated by JavaScript -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Courriers Modal -->
+    <div id="courriersModal" class="modal">
+        <div class="modal-content" style="max-width: 1000px;">
+            <div class="modal-header">
+                <h2>📧 Courriers Automatiques - <span id="courriersStatut"></span></h2>
+                <span class="close" onclick="hideModal('courriersModal')">&times;</span>
+            </div>
+            
+            <div class="nav-tabs" style="margin: 0 -2rem 2rem -2rem;">
+                <button class="nav-tab active" onclick="showCourrierTab('email')">📧 Email</button>
+                <button class="nav-tab" onclick="showCourrierTab('whatsapp')">💬 WhatsApp</button>
+                <button class="nav-tab" onclick="showCourrierTab('sms')">📱 SMS</button>
+                <button class="nav-tab" onclick="showCourrierTab('ics')" id="icsTab" style="display:none">📅 RDV (.ics)</button>
+            </div>
+
+            <div id="emailCourrier" class="courrier-content">
+                <div class="card">
+                    <div class="card-header">
+                        📧 Email - <span id="emailObjet"></span>
+                        <button class="btn btn-primary" style="float: right;" onclick="copyToClipboard('emailContent')">📋 Copier Email</button>
+                    </div>
+                    <div class="form-group">
+                        <label>Objet:</label>
+                        <input type="text" id="emailObjetInput" readonly style="background: #f8f9fa;">
+                    </div>
+                    <div class="form-group">
+                        <label>Prévisualisation:</label>
+                        <input type="text" id="emailPreheader" readonly style="background: #f8f9fa;">
+                    </div>
+                    <div class="form-group">
+                        <label>Corps du message:</label>
+                        <div id="emailContent" style="border: 1px solid #bdc3c7; padding: 1rem; border-radius: 4px; background: white; min-height: 200px;">
+                            <!-- Populated by JavaScript -->
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>Pièces jointes:</label>
+                        <div id="emailAttachments"></div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="whatsappCourrier" class="courrier-content" style="display: none;">
+                <div class="card">
+                    <div class="card-header">
+                        💬 WhatsApp
+                        <button class="btn btn-success" style="float: right;" onclick="openWhatsApp()">📱 Ouvrir WhatsApp</button>
+                        <button class="btn btn-primary" style="float: right; margin-right: 10px;" onclick="copyToClipboard('whatsappMessage')">📋 Copier Message</button>
+                    </div>
+                    <div class="form-group">
+                        <label>Message:</label>
+                        <textarea id="whatsappMessage" rows="8" readonly style="background: #f8f9fa; font-family: monospace;"></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label>Lien Click-to-Chat:</label>
+                        <input type="text" id="whatsappUrl" readonly style="background: #f8f9fa; font-size: 0.9rem;">
+                    </div>
+                </div>
+            </div>
+
+            <div id="smsCourrier" class="courrier-content" style="display: none;">
+                <div class="card">
+                    <div class="card-header">
+                        📱 SMS
+                        <button class="btn btn-primary" style="float: right;" onclick="copyToClipboard('smsMessage')">📋 Copier SMS</button>
+                    </div>
+                    <div class="form-group">
+                        <label>Message (<span id="smsLength">0</span>/300 caractères):</label>
+                        <textarea id="smsMessage" rows="4" readonly style="background: #f8f9fa;"></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label>Lien court:</label>
+                        <input type="text" id="smsShortLink" readonly style="background: #f8f9fa;">
+                    </div>
+                </div>
+            </div>
+
+            <div id="icsCourrier" class="courrier-content" style="display: none;">
+                <div class="card">
+                    <div class="card-header">
+                        📅 Invitation Calendrier (.ics)
+                        <button class="btn btn-success" style="float: right;" onclick="downloadIcs()">📥 Télécharger .ics</button>
+                        <button class="btn btn-primary" style="float: right; margin-right: 10px;" onclick="copyToClipboard('icsContent')">📋 Copier ICS</button>
+                    </div>
+                    <div class="form-group">
+                        <label>Contenu .ics:</label>
+                        <textarea id="icsContent" rows="6" readonly style="background: #f8f9fa; font-family: monospace;"></textarea>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-header">ℹ️ Informations Étape</div>
+                <div class="grid-2">
+                    <div>
+                        <p><strong>Étape:</strong> <span id="metaEtape"></span></p>
+                        <p><strong>Prochaine relance:</strong> <span id="metaRelance"></span> jours</p>
+                    </div>
+                    <div>
+                        <p><strong>Actions client attendues:</strong></p>
+                        <ul id="metaActions"></ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Profil Complet Modal -->
+    <div id="profilCompletModal" class="modal">
+        <div class="modal-content" style="max-width: 1200px;">
+            <div class="modal-header">
+                <h2>👤 Profil Client Complet</h2>
+                <span class="close" onclick="hideModal('profilCompletModal')">&times;</span>
+            </div>
+            
+            <div class="nav-tabs" style="margin: 0 -2rem 2rem -2rem;">
+                <button class="nav-tab active" onclick="showProfilTab('identite')">🆔 Identité</button>
+                <button class="nav-tab" onclick="showProfilTab('emploi')">💼 Emploi</button>
+                <button class="nav-tab" onclick="showProfilTab('finances')">💰 Finances</button>
+                <button class="nav-tab" onclick="showProfilTab('voyages')">✈️ Voyages</button>
+                <button class="nav-tab" onclick="showProfilTab('attaches')">🏠 Attaches</button>
+                <button class="nav-tab" onclick="showProfilTab('sponsor')">🤝 Sponsor</button>
+            </div>
+
+            <form id="profilCompletForm">
+                <!-- Identité -->
+                <div id="identiteProfil" class="profil-section">
+                    <div class="card">
+                        <div class="card-header">🆔 Identité & État Civil</div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Civilité:</label>
+                                <select id="civilite" required>
+                                    <option value="M.">M.</option>
+                                    <option value="Mme">Mme</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label>Date de naissance:</label>
+                                <input type="date" id="dateNaissance" required>
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Nationalité:</label>
+                                <input type="text" id="nationalite" value="Côte d'Ivoire" required>
+                            </div>
+                            <div class="form-group">
+                                <label>Statut familial:</label>
+                                <select id="statutFamilial">
+                                    <option value="celibataire">Célibataire</option>
+                                    <option value="marie">Marié(e)</option>
+                                    <option value="divorce">Divorcé(e)</option>
+                                    <option value="veuf">Veuf/Veuve</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label>Nombre d'enfants:</label>
+                            <input type="number" id="enfants" value="0" min="0">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Emploi -->
+                <div id="emploiProfil" class="profil-section" style="display: none;">
+                    <div class="card">
+                        <div class="card-header">💼 Situation Professionnelle</div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Statut professionnel:</label>
+                                <select id="statutPro" onchange="toggleEmploiFields()">
+                                    <option value="salarie">Salarié</option>
+                                    <option value="entrepreneur">Entrepreneur</option>
+                                    <option value="etudiant">Étudiant</option>
+                                    <option value="sans_emploi">Sans emploi</option>
+                                    <option value="retraite">Retraité</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label>Ancienneté (mois):</label>
+                                <input type="number" id="anciennete" value="18" min="0">
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Revenu mensuel (FCFA):</label>
+                                <input type="number" id="revenuMensuel" value="500000" min="0">
+                            </div>
+                            <div class="form-group">
+                                <label>Employeur/École:</label>
+                                <input type="text" id="employeur" placeholder="Nom employeur/école">
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label>Poste/Formation:</label>
+                            <input type="text" id="poste" placeholder="Intitulé du poste ou formation">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Finances -->
+                <div id="financesProfil" class="profil-section" style="display: none;">
+                    <div class="card">
+                        <div class="card-header">💰 Situation Financière</div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Solde moyen 3 mois (FCFA):</label>
+                                <input type="number" id="soldeMoyen" value="1500000" min="0">
+                            </div>
+                            <div class="form-group">
+                                <label>Mouvements réguliers:</label>
+                                <select id="mouvementsReguliers">
+                                    <option value="true">Oui</option>
+                                    <option value="false">Non</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label>Preuves de fonds disponibles:</label>
+                            <select id="preuvesFonds">
+                                <option value="releves_3m">Relevés 3 mois</option>
+                                <option value="releves_6m">Relevés 6 mois</option>
+                                <option value="attestation_banque">Attestation bancaire</option>
+                                <option value="aucune">Aucune</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Voyages -->
+                <div id="voyagesProfil" class="profil-section" style="display: none;">
+                    <div class="card">
+                        <div class="card-header">✈️ Historique Voyages</div>
+                        <div class="form-group">
+                            <label>Voyages antérieurs:</label>
+                            <textarea id="historiqueVoyages" rows="3" placeholder="Ex: Ghana 2023, Maroc 2022, France 2021..."></textarea>
+                        </div>
+                        <div class="form-group">
+                            <label>Visas obtenus précédemment:</label>
+                            <textarea id="visasAnterieurs" rows="2" placeholder="Ex: Schengen, USA, Canada..."></textarea>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Attaches -->
+                <div id="attachesProfil" class="profil-section" style="display: none;">
+                    <div class="card">
+                        <div class="card-header">🏠 Attaches Locales</div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Logement:</label>
+                                <select id="logement">
+                                    <option value="location">Locataire</option>
+                                    <option value="proprietaire">Propriétaire</option>
+                                    <option value="famille">Chez famille</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label>Attaches familiales:</label>
+                                <select id="attachesFamiliales">
+                                    <option value="true">Oui (famille proche)</option>
+                                    <option value="false">Non</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label>Engagements locaux:</label>
+                            <select id="engagements">
+                                <option value="contrat_travail">Contrat de travail</option>
+                                <option value="etudes">Études en cours</option>
+                                <option value="entreprise">Entreprise</option>
+                                <option value="aucun">Aucun engagement</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Sponsor -->
+                <div id="sponsorProfil" class="profil-section" style="display: none;">
+                    <div class="card">
+                        <div class="card-header">🤝 Sponsor/Prise en Charge</div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Sponsor existant:</label>
+                                <select id="sponsorExiste" onchange="toggleSponsorFields()">
+                                    <option value="false">Non</option>
+                                    <option value="true">Oui</option>
+                                </select>
+                            </div>
+                            <div class="form-group" id="lienSponsorGroup" style="display: none;">
+                                <label>Lien avec sponsor:</label>
+                                <select id="lienSponsor">
+                                    <option value="famille">Famille</option>
+                                    <option value="ami">Ami(e)</option>
+                                    <option value="entreprise">Entreprise</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="form-group" id="capaciteSponsorGroup" style="display: none;">
+                            <label>Capacité financière sponsor:</label>
+                            <select id="capaciteSponsor">
+                                <option value="faible">Faible</option>
+                                <option value="moyen">Moyenne</option>
+                                <option value="fort">Forte</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <div style="text-align: right; margin-top: 1.5rem; padding: 1rem 0; border-top: 1px solid #ecf0f1;">
+                    <button type="button" class="btn btn-secondary" onclick="hideModal('profilCompletModal')">Annuler</button>
+                    <button type="button" class="btn btn-success" onclick="sauvegarderProfilComplet()">💾 Sauvegarder Profil</button>
+                </div>
+            </form>
+        </div>
+    </div>
+    <div id="changerStatutModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>🔄 Changer le Statut - <span id="statutDossierId"></span></h2>
+                <span class="close" onclick="hideModal('changerStatutModal')">&times;</span>
+            </div>
+            
+            <div class="form-group">
+                <label>Statut actuel:</label>
+                <input type="text" id="statutActuel" readonly style="background: #f8f9fa;">
+            </div>
+            
+            <div class="form-group">
+                <label>Nouveau statut:</label>
+                <select id="nouveauStatut" onchange="previewStatutChange()">
+                    <option value="">Choisir...</option>
+                    <option value="nouveau">Nouveau</option>
+                    <option value="en-cours">En cours</option>
+                    <option value="attente">En attente</option>
+                    <option value="rdv-confirme">RDV confirmé</option>
+                    <option value="biometrie-effectuee">Biométrie effectuée</option>
+                    <option value="analyse-en-cours">Analyse en cours</option>
+                    <option value="decision-disponible">Décision disponible</option>
+                    <option value="approuve">Approuvé</option>
+                    <option value="refuse">Refusé</option>
+                    <option value="passeport-recupere">Passeport récupéré</option>
+                </select>
+            </div>
+
+            <div id="rdvFields" style="display: none;">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Date RDV:</label>
+                        <input type="date" id="dateRdv">
+                    </div>
+                    <div class="form-group">
+                        <label>Lieu RDV:</label>
+                        <input type="text" id="lieuRdv" placeholder="Ex: TLS Abidjan">
+                    </div>
+                </div>
+            </div>
+
+            <div id="piecesManquantesFields" style="display: none;">
+                <div class="form-group">
+                    <label>Pièces manquantes:</label>
+                    <textarea id="piecesManquantes" rows="3" placeholder="Listez les pièces manquantes, une par ligne"></textarea>
+                </div>
+            </div>
+
+            <div style="text-align: right; margin-top: 1.5rem;">
+                <button type="button" class="btn btn-secondary" onclick="hideModal('changerStatutModal')">Annuler</button>
+                <button type="button" class="btn btn-success" onclick="confirmerChangementStatut()">✅ Confirmer & Générer Courriers</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Global data
+        let clients = [];
+        let dossiers = [];
+        let reglesVisa = {};
+        let relances = [];
+
+        // Initialize data
+        function initializeData() {
+            // Sample clients
+            clients = [
+                {
+                    id: 1,
+                    prenom: "Marie",
+                    nom: "KOUASSI", 
+                    email: "marie.kouassi@email.com",
+                    telephone: "+225 07 12 34 56",
+                    paysResidence: "CI",
+                    villeResidence: "Bingerville",
+                    revenus: 850000,
+                    situationPro: "salarie",
+                    soldeBancaire: 4500000,
+                    dateCreation: "2025-01-15"
+                },
+                {
+                    id: 2,
+                    prenom: "Amadou",
+                    nom: "DIALLO",
+                    email: "amadou.diallo@email.com", 
+                    telephone: "+221 77 123 45 67",
+                    paysResidence: "SN",
+                    villeResidence: "Dakar",
+                    revenus: 650000,
+                    situationPro: "fonctionnaire",
+                    soldeBancaire: 3200000,
+                    dateCreation: "2025-02-01"
+                },
+                {
+                    id: 3,
+                    prenom: "Sarah",
+                    nom: "MBEMBA",
+                    email: "sarah.mbemba@email.com",
+                    telephone: "+237 6 98 76 54 32",
+                    paysResidence: "CM", 
+                    villeResidence: "Yaoundé",
+                    revenus: 750000,
+                    situationPro: "entrepreneur",
+                    soldeBancaire: 5100000,
+                    dateCreation: "2025-01-20"
+                }
+            ];
+
+            // Sample dossiers
+            dossiers = [
+                {
+                    id: "DSS001",
+                    clientId: 1,
+                    paysDestination: "Schengen",
+                    typeVisa: "Tourisme C",
+                    statut: "approuve",
+                    dateCreation: "2025-01-16",
+                    rdvDate: "2025-02-15",
+                    centreDepot: "TLS Abidjan"
+                },
+                {
+                    id: "DSS002", 
+                    clientId: 2,
+                    paysDestination: "USA",
+                    typeVisa: "B1/B2",
+                    statut: "en-cours",
+                    dateCreation: "2025-02-02",
+                    rdvDate: "2025-03-10",
+                    centreDepot: "Ambassade USA Dakar"
+                },
+                {
+                    id: "DSS003",
+                    clientId: 3,
+                    paysDestination: "Canada", 
+                    typeVisa: "Visiteur",
+                    statut: "attente",
+                    dateCreation: "2025-02-10",
+                    rdvDate: "2025-03-05",
+                    centreDepot: "VAC Yaoundé"
+                }
+            ];
+
+            // Initialize visa rules
+            reglesVisa = {
+                "Schengen": {
+                    "Tourisme C": {
+                        conditions: [
+                            { field: "revenus", op: ">=", value: 500000 },
+                            { field: "soldeBancaire", op: ">=", value: 3000000 },
+                            { field: "situationPro", op: "in", value: ["salarie", "fonctionnaire", "entrepreneur"] }
+                        ],
+                        checklist: {
+                            obligatoires: ["Passeport", "Formulaire", "Photos", "Relevés bancaires", "Assurance voyage", "Réservation hôtel"],
+                            optionnelles: ["Invitation", "Justificatif emploi", "Acte de propriété"]
+                        },
+                        procedure: [
+                            "Prise RDV TLS/VFS",
+                            "Dépôt dossier + biométrie", 
+                            "Suivi traitement en ligne",
+                            "Décision & retrait passeport"
+                        ],
+                        sla: { rdv: 14, traitement: 30 }
+                    },
+                    "Affaires C": {
+                        conditions: [
+                            { field: "revenus", op: ">=", value: 700000 },
+                            { field: "soldeBancaire", op: ">=", value: 4000000 },
+                            { field: "situationPro", op: "in", value: ["entrepreneur", "salarie"] }
+                        ],
+                        checklist: {
+                            obligatoires: ["Passeport", "Formulaire", "Photos", "Invitation entreprise", "Relevés bancaires", "Assurance voyage"],
+                            optionnelles: ["Registre commerce", "Contrat de travail"]
+                        },
+                        procedure: [
+                            "Obtention invitation partenaire",
+                            "Prise RDV TLS/VFS",
+                            "Dépôt dossier + biométrie",
+                            "Suivi traitement",
+                            "Retrait visa"
+                        ],
+                        sla: { rdv: 10, traitement: 21 }
+                    }
+                },
+                "USA": {
+                    "B1/B2": {
+                        conditions: [
+                            { field: "revenus", op: ">=", value: 800000 },
+                            { field: "soldeBancaire", op: ">=", value: 5000000 },
+                            { field: "situationPro", op: "in", value: ["salarie", "fonctionnaire", "entrepreneur"] }
+                        ],
+                        checklist: {
+                            obligatoires: ["Passeport", "DS-160", "Photo US", "Relevés bancaires", "Justificatif emploi"],
+                            optionnelles: ["Invitation", "Itinéraire voyage", "Réservations"]
+                        },
+                        procedure: [
+                            "Remplissage DS-160",
+                            "Paiement frais MRV", 
+                            "Prise RDV ambassade",
+                            "Entretien consulaire",
+                            "Décision & retrait"
+                        ],
+                        sla: { rdv: 21, traitement: 10 }
+                    }
+                },
+                "Canada": {
+                    "Visiteur": {
+                        conditions: [
+                            { field: "revenus", op: ">=", value: 600000 },
+                            { field: "soldeBancaire", op: ">=", value: 3500000 }
+                        ],
+                        checklist: {
+                            obligatoires: ["Passeport", "Formulaire en ligne", "Photo", "Relevés bancaires", "Lettre employeur"],
+                            optionnelles: ["Invitation", "Itinéraire", "Assurance voyage"]
+                        },
+                        procedure: [
+                            "Création compte IRCC",
+                            "Soumission demande en ligne",
+                            "Biométrie VAC",
+                            "Traitement dossier",
+                            "Décision eTA/visa"
+                        ],
+                        sla: { rdv: 7, traitement: 45 }
+                    }
+                }
+            };
+
+            // Sample relances
+            relances = [
+                {
+                    id: 1,
+                    clientId: 2,
+                    dossierId: "DSS002",
+                    type: "RDV J-3",
+                    datePrevue: "2025-03-07",
+                    statut: "programmee",
+                    message: "Rappel: RDV ambassade USA dans 3 jours"
+                },
+                {
+                    id: 2,
+                    clientId: 3, 
+                    dossierId: "DSS003",
+                    type: "Pièces manquantes",
+                    datePrevue: "2025-03-01", 
+                    statut: "envoyee",
+                    message: "Documents manquants: relevés bancaires"
+                }
+            ];
+
+            populateClientSelect();
+            refreshAllTables();
+        }
+
+        // Tab management
+        function showTab(tabName) {
+            document.querySelectorAll('.tab-content').forEach(tab => {
+                tab.classList.remove('active');
+            });
+            document.querySelectorAll('.nav-tab').forEach(tab => {
+                tab.classList.remove('active');
+            });
+
+            document.getElementById(tabName).classList.add('active');
+            event.target.classList.add('active');
+        }
+
+        // Modal management
+        function showModal(modalId) {
+            document.getElementById(modalId).style.display = 'block';
+        }
+
+        function hideModal(modalId) {
+            document.getElementById(modalId).style.display = 'none';
+        }
+
+        // Client management
+        function saveClient(event) {
+            event.preventDefault();
+            
+            const newClient = {
+                id: clients.length + 1,
+                prenom: document.getElementById('clientPrenom').value,
+                nom: document.getElementById('clientNom').value,
+                email: document.getElementById('clientEmail').value,
+                telephone: document.getElementById('clientTelephone').value,
+                paysResidence: document.getElementById('clientPaysResidence').value,
+                villeResidence: document.getElementById('clientVilleResidence').value,
+                revenus: parseInt(document.getElementById('clientRevenus').value),
+                situationPro: document.getElementById('clientSituationPro').value,
+                soldeBancaire: parseInt(document.getElementById('clientSoldeBancaire').value),
+                dateCreation: new Date().toISOString().split('T')[0]
+            };
+
+            clients.push(newClient);
+            populateClientSelect();
+            refreshAllTables();
+            hideModal('clientModal');
+            
+            // Reset form
+            event.target.reset();
+            
+            alert('✅ Client ajouté avec succès!');
+        }
+
+        function populateClientSelect() {
+            const select = document.getElementById('profilageClient');
+            select.innerHTML = '<option value="">Choisir un client...</option>';
+            
+            clients.forEach(client => {
+                const option = document.createElement('option');
+                option.value = client.id;
+                option.textContent = `${client.prenom} ${client.nom} (${client.villeResidence})`;
+                select.appendChild(option);
+            });
+        }
+
+        // Eligibility analysis
+        function analyseEligibilite() {
+            const clientId = parseInt(document.getElementById('profilageClient').value);
+            if (!clientId) {
+                document.getElementById('eligibilityResults').style.display = 'none';
+                return;
+            }
+
+            const client = clients.find(c => c.id === clientId);
+            const visaOptionsHtml = [];
+
+            Object.keys(reglesVisa).forEach(pays => {
+                Object.keys(reglesVisa[pays]).forEach(typeVisa => {
+                    const regle = reglesVisa[pays][typeVisa];
+                    const eligibilite = evaluateEligibility(client, regle);
+                    
+                    const visaOption = `
+                        <div class="visa-option ${eligibilite.eligible ? 'eligible' : 'not-eligible'}">
+                            <h4>${pays} - ${typeVisa} 
+                                <span class="eligibility-score">${eligibilite.score}%</span>
+                            </h4>
+                            <p><strong>Statut:</strong> ${eligibilite.eligible ? '✅ Éligible' : '❌ Non éligible'}</p>
+                            
+                            <div style="margin: 1rem 0;">
+                                <strong>Conditions ${eligibilite.conditionsMet}/${eligibilite.totalConditions}:</strong>
+                                <ul style="margin-left: 1rem;">
+                                    ${eligibilite.details.map(d => `<li style="color: ${d.met ? 'green' : 'red'}">${d.met ? '✅' : '❌'} ${d.description}</li>`).join('')}
+                                </ul>
+                            </div>
+
+                            <div style="margin: 1rem 0;">
+                                <strong>Checklist:</strong>
+                                <ul class="checklist">
+                                    ${regle.checklist.obligatoires.map(item => `<li>${item}</li>`).join('')}
+                                    ${regle.checklist.optionnelles.map(item => `<li class="optional">${item} (optionnel)</li>`).join('')}
+                                </ul>
+                            </div>
+
+                            <div style="margin: 1rem 0;">
+                                <strong>Procédure:</strong>
+                                <ol>
+                                    ${regle.procedure.map(etape => `<li>${etape}</li>`).join('')}
+                                </ol>
+                            </div>
+
+                            <div style="margin: 1rem 0;">
+                                <strong>Délais:</strong> RDV sous ${regle.sla.rdv} jours, Traitement ${regle.sla.traitement} jours
+                            </div>
+
+                            ${eligibilite.eligible ? `
+                                <button class="btn btn-success" onclick="creerDossier(${clientId}, '${pays}', '${typeVisa}')">
+                                    🎯 Créer Dossier
+                                </button>
+                                <button class="btn btn-primary" onclick="genererChecklist('${pays}', '${typeVisa}')">
+                                    📋 Générer Checklist
+                                </button>
+                            ` : `
+                                <div class="alert alert-danger">
+                                    <strong>Améliorations nécessaires:</strong>
+                                    <ul>
+                                        ${eligibilite.suggestions.map(s => `<li>${s}</li>`).join('')}
+                                    </ul>
+                                </div>
+                            `}
+                        </div>
+                    `;
+                    
+                    visaOptionsHtml.push(visaOption);
+                });
+            });
+
+            document.getElementById('visaOptions').innerHTML = visaOptionsHtml.join('');
+            document.getElementById('eligibilityResults').style.display = 'block';
+        }
+
+        function evaluateEligibility(client, regle) {
+            let conditionsMet = 0;
+            const totalConditions = regle.conditions.length;
+            const details = [];
+            const suggestions = [];
+
+            regle.conditions.forEach(condition => {
+                let met = false;
+                let description = '';
+                
+                switch(condition.field) {
+                    case 'revenus':
+                        met = client.revenus >= condition.value;
+                        description = `Revenus ≥ ${condition.value.toLocaleString()} FCFA (actuel: ${client.revenus.toLocaleString()})`;
+                        if (!met) suggestions.push(`Augmenter les revenus à ${condition.value.toLocaleString()} FCFA minimum`);
+                        break;
+                    case 'soldeBancaire':
+                        met = client.soldeBancaire >= condition.value;
+                        description = `Solde bancaire ≥ ${condition.value.toLocaleString()} FCFA (actuel: ${client.soldeBancaire.toLocaleString()})`;
+                        if (!met) suggestions.push(`Constituer un solde bancaire de ${condition.value.toLocaleString()} FCFA minimum`);
+                        break;
+                    case 'situationPro':
+                        met = condition.value.includes(client.situationPro);
+                        description = `Situation professionnelle acceptée: ${condition.value.join(', ')} (actuel: ${client.situationPro})`;
+                        if (!met) suggestions.push(`Justifier une situation professionnelle stable`);
+                        break;
+                }
+                
+                if (met) conditionsMet++;
+                details.push({ met, description });
+            });
+
+            const score = Math.round((conditionsMet / totalConditions) * 100);
+            const eligible = conditionsMet === totalConditions;
+
+            return {
+                eligible,
+                score,
+                conditionsMet,
+                totalConditions,
+                details,
+                suggestions
+            };
+        }
+
+        function creerDossier(clientId, pays, typeVisa) {
+            const newDossier = {
+                id: `DSS${(dossiers.length + 1).toString().padStart(3, '0')}`,
+                clientId: clientId,
+                paysDestination: pays,
+                typeVisa: typeVisa,
+                statut: "nouveau",
+                dateCreation: new Date().toISOString().split('T')[0],
+                rdvDate: null,
+                centreDepot: "À définir"
+            };
+
+            dossiers.push(newDossier);
+            refreshAllTables();
+            alert(`✅ Dossier ${newDossier.id} créé avec succès!`);
+        }
+
+        function genererChecklist(pays, typeVisa) {
+            const regle = reglesVisa[pays][typeVisa];
+            let checklist = `
+                <h2>📋 Checklist ${pays} - ${typeVisa}</h2>
+                <h3>Documents Obligatoires:</h3>
+                <ul>
+                    ${regle.checklist.obligatoires.map(item => `<li>☐ ${item}</li>`).join('')}
+                </ul>
+                <h3>Documents Optionnels:</h3>
+                <ul>
+                    ${regle.checklist.optionnelles.map(item => `<li>☐ ${item}</li>`).join('')}
+                </ul>
+                <h3>Procédure:</h3>
+                <ol>
+                    ${regle.procedure.map(etape => `<li>${etape}</li>`).join('')}
+                </ol>
+            `;
+            
+            // Create a new window to display/print the checklist
+            const newWindow = window.open('', '_blank');
+            newWindow.document.write(`
+                <html>
+                    <head>
+                        <title>Checklist ${pays} - ${typeVisa}</title>
+                        <style>
+                            body { font-family: Arial, sans-serif; padding: 20px; }
+                            h2, h3 { color: #2c3e50; }
+                            ul, ol { margin-left: 20px; }
+                            li { margin: 5px 0; }
+                        </style>
+                    </head>
+                    <body>
+                        ${checklist}
+                        <button onclick="window.print()" style="margin-top: 20px; padding: 10px 20px; background: #3498db; color: white; border: none; border-radius: 4px; cursor: pointer;">
+                            🖨️ Imprimer
+                        </button>
+                    </body>
+                </html>
+            `);
+        }
+
+        // Table population functions
+        function refreshAllTables() {
+            populateClientsTable();
+            populateDossiersTable(); 
+            populateRecentDossiers();
+            populateRelancesTable();
+            updateStats();
+        }
+
+        function populateClientsTable() {
+            const tbody = document.getElementById('clientsTable');
+            tbody.innerHTML = '';
+
+            clients.forEach(client => {
+                const clientDossiers = dossiers.filter(d => d.clientId === client.id);
+                const row = `
+                    <tr>
+                        <td>${client.prenom} ${client.nom}</td>
+                        <td>${getPaysName(client.paysResidence)} / ${client.villeResidence}</td>
+                        <td>${client.email}</td>
+                        <td>${client.telephone}</td>
+                        <td>${clientDossiers.length} dossier(s)</td>
+                        <td>
+                            <button class="btn btn-primary" onclick="voirClient(${client.id})">👁️ Voir</button>
+                            <button class="btn btn-warning" onclick="modifierClient(${client.id})">✏️ Modifier</button>
+                        </td>
+                    </tr>
+                `;
+                tbody.innerHTML += row;
+            });
+        }
+
+        function populateDossiersTable() {
+            const tbody = document.getElementById('dossiersTable');
+            tbody.innerHTML = '';
+
+            dossiers.forEach(dossier => {
+                const client = clients.find(c => c.id === dossier.clientId);
+                const row = `
+                    <tr>
+                        <td><strong>${dossier.id}</strong></td>
+                        <td>${client ? `${client.prenom} ${client.nom}` : 'N/A'}</td>
+                        <td>${dossier.paysDestination}</td>
+                        <td>${dossier.typeVisa}</td>
+                        <td><span class="dossier-status status-${dossier.statut}">${getStatusLabel(dossier.statut)}</span></td>
+                        <td>${formatDate(dossier.dateCreation)}</td>
+                        <td>${dossier.rdvDate ? formatDate(dossier.rdvDate) : 'À planifier'}</td>
+                        <td>
+                            <button class="btn btn-primary" onclick="voirDossier('${dossier.id}')">👁️ Voir</button>
+                            <button class="btn btn-warning" onclick="modifierDossier('${dossier.id}')">✏️ Modifier</button>
+                        </td>
+                    </tr>
+                `;
+                tbody.innerHTML += row;
+            });
+        }
+
+        function populateRecentDossiers() {
+            const tbody = document.getElementById('recentDossiers');
+            tbody.innerHTML = '';
+
+            const recentDossiers = dossiers.slice(-5).reverse();
+            
+            recentDossiers.forEach(dossier => {
+                const client = clients.find(c => c.id === dossier.clientId);
+                const row = `
+                    <tr>
+                        <td>${client ? `${client.prenom} ${client.nom}` : 'N/A'}</td>
+                        <td>${dossier.paysDestination}</td>
+                        <td>${dossier.typeVisa}</td>
+                        <td><span class="dossier-status status-${dossier.statut}">${getStatusLabel(dossier.statut)}</span></td>
+                        <td>${formatDate(dossier.dateCreation)}</td>
+                        <td>
+                            <button class="btn btn-primary" onclick="voirDossier('${dossier.id}')">👁️ Voir</button>
+                        </td>
+                    </tr>
+                `;
+                tbody.innerHTML += row;
+            });
+        }
+
+        function populateRelancesTable() {
+            const tbody = document.getElementById('relancesTable');
+            tbody.innerHTML = '';
+
+            relances.forEach(relance => {
+                const client = clients.find(c => c.id === relance.clientId);
+                const row = `
+                    <tr>
+                        <td>${client ? `${client.prenom} ${client.nom}` : 'N/A'}</td>
+                        <td>${relance.dossierId}</td>
+                        <td>${relance.type}</td>
+                        <td>${formatDate(relance.datePrevue)}</td>
+                        <td><span class="dossier-status status-${relance.statut}">${getStatusLabel(relance.statut)}</span></td>
+                        <td>
+                            <button class="btn btn-success" onclick="envoyerRelance(${relance.id})">📤 Envoyer</button>
+                            <button class="btn btn-warning" onclick="reporterRelance(${relance.id})">📅 Reporter</button>
+                        </td>
+                    </tr>
+                `;
+                tbody.innerHTML += row;
+            });
+        }
+
+        // Utility functions
+        function getPaysName(code) {
+            const pays = {
+                'CI': 'Côte d\'Ivoire',
+                'SN': 'Sénégal', 
+                'CM': 'Cameroun',
+                'CD': 'RD Congo',
+                'MA': 'Maroc',
+                'TN': 'Tunisie'
+            };
+            return pays[code] || code;
+        }
+
+        function getStatusLabel(status) {
+            const labels = {
+                'nouveau': 'Nouveau',
+                'en-cours': 'En cours',
+                'attente': 'En attente',
+                'approuve': 'Approuvé',
+                'refuse': 'Refusé',
+                'programmee': 'Programmée',
+                'envoyee': 'Envoyée'
+            };
+            return labels[status] || status;
+        }
+
+        function formatDate(dateStr) {
+            return new Date(dateStr).toLocaleDateString('fr-FR');
+        }
+
+        function updateStats() {
+            document.getElementById('totalClients').textContent = clients.length;
+            document.getElementById('dossiersApprouves').textContent = dossiers.filter(d => d.statut === 'approuve').length;
+            document.getElementById('dossiersEnCours').textContent = dossiers.filter(d => d.statut === 'en-cours').length;
+            document.getElementById('relancesEnAttente').textContent = relances.filter(r => r.statut === 'programmee').length;
+        }
+
+        // Filter functions
+        function filterClients() {
+            const searchTerm = document.getElementById('searchClient').value.toLowerCase();
+            const rows = document.querySelectorAll('#clientsTable tr');
+            
+            rows.forEach(row => {
+                const text = row.textContent.toLowerCase();
+                row.style.display = text.includes(searchTerm) ? '' : 'none';
+            });
+        }
+
+        function filterDossiers() {
+            const statusFilter = document.getElementById('filterStatus').value;
+            const paysFilter = document.getElementById('filterPays').value;
+            const rows = document.querySelectorAll('#dossiersTable tr');
+            
+            rows.forEach(row => {
+                const cells = row.querySelectorAll('td');
+                if (cells.length === 0) return;
+                
+                const pays = cells[2].textContent;
+                const status = cells[4].querySelector('.dossier-status').className;
+                
+                let showRow = true;
+                
+                if (statusFilter && !status.includes(`status-${statusFilter}`)) {
+                    showRow = false;
+                }
+                
+                if (paysFilter && pays !== paysFilter) {
+                    showRow = false;
+                }
+                
+                row.style.display = showRow ? '' : 'none';
+            });
+        }
+
+        // Action functions
+        function voirClient(clientId) {
+            const client = clients.find(c => c.id === clientId);
+            alert(`👤 Client: ${client.prenom} ${client.nom}\n📧 Email: ${client.email}\n📱 Tél: ${client.telephone}\n🏠 Résidence: ${getPaysName(client.paysResidence)} - ${client.villeResidence}\n💰 Revenus: ${client.revenus.toLocaleString()} FCFA\n💼 Situation: ${client.situationPro}\n🏦 Solde: ${client.soldeBancaire.toLocaleString()} FCFA`);
+        }
+
+        function modifierClient(clientId) {
+            alert('🔧 Fonction de modification en cours de développement...');
+        }
+
+        function voirDossier(dossierId) {
+            const dossier = dossiers.find(d => d.id === dossierId);
+            const client = clients.find(c => c.id === dossier.clientId);
+            
+            const content = `
+                <div class="grid-2">
+                    <div>
+                        <h3>Informations Générales</h3>
+                        <p><strong>Référence:</strong> ${dossier.id}</p>
+                        <p><strong>Client:</strong> ${client.prenom} ${client.nom}</p>
+                        <p><strong>Destination:</strong> ${dossier.paysDestination}</p>
+                        <p><strong>Type de visa:</strong> ${dossier.typeVisa}</p>
+                        <p><strong>Statut:</strong> <span class="dossier-status status-${dossier.statut}">${getStatusLabel(dossier.statut)}</span></p>
+                        <p><strong>Date création:</strong> ${formatDate(dossier.dateCreation)}</p>
+                        <p><strong>Centre de dépôt:</strong> ${dossier.centreDepot}</p>
+                    </div>
+                    <div>
+                        <h3>Procédure & Timeline</h3>
+                        <div class="timeline">
+                            <div class="timeline-item completed">
+                                <strong>Création dossier</strong><br>
+                                <small>${formatDate(dossier.dateCreation)}</small>
+                            </div>
+                            <div class="timeline-item ${dossier.rdvDate ? 'completed' : 'current'}">
+                                <strong>Prise de RDV</strong><br>
+                                <small>${dossier.rdvDate ? formatDate(dossier.rdvDate) : 'En attente'}</small>
+                            </div>
+                            <div class="timeline-item">
+                                <strong>Dépôt & biométrie</strong><br>
+                                <small>À venir</small>
+                            </div>
+                            <div class="timeline-item">
+                                <strong>Traitement</strong><br>
+                                <small>À venir</small>
+                            </div>
+                            <div class="timeline-item">
+                                <strong>Décision & retrait</strong><br>
+                                <small>À venir</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div style="margin-top: 2rem;">
+                    <button class="btn btn-warning" onclick="planifierRdv('${dossierId}')">📅 Planifier RDV</button>
+                    <button class="btn btn-primary">📋 Voir Checklist</button>
+                    <button class="btn btn-success" onclick="genererCourriers('${dossierId}')">📤 Générer Courriers</button>
+                    <button class="btn btn-primary" onclick="changerStatut('${dossierId}')">🔄 Changer Statut</button>
+                </div>
+            `;
+            
+            document.getElementById('dossierTitle').textContent = `📁 Dossier ${dossierId}`;
+            document.getElementById('dossierDetailContent').innerHTML = content;
+            showModal('dossierDetailModal');
+        }
+
+        function modifierDossier(dossierId) {
+            alert('🔧 Fonction de modification en cours de développement...');
+        }
+
+        function envoyerRelance(relanceId) {
+            const relance = relances.find(r => r.id === relanceId);
+            relance.statut = 'envoyee';
+            populateRelancesTable();
+            alert(`📤 Relance envoyée: ${relance.message}`);
+        }
+
+        function reporterRelance(relanceId) {
+            const relance = relances.find(r => r.id === relanceId);
+            const newDate = new Date(relance.datePrevue);
+            newDate.setDate(newDate.getDate() + 7);
+            relance.datePrevue = newDate.toISOString().split('T')[0];
+            populateRelancesTable();
+            alert('📅 Relance reportée de 7 jours');
+        }
+
+        function logout() {
+            if (confirm('Êtes-vous sûr de vouloir vous déconnecter?')) {
+                alert('👋 Déconnexion réussie');
+                // In a real app, this would redirect to login page
+            }
+        }
+
+        // Initialize the application
+        document.addEventListener('DOMContentLoaded', function() {
+            initializeData();
+        });
+
+        // Close modals when clicking outside
+        window.onclick = function(event) {
+            const modals = document.querySelectorAll('.modal');
+            modals.forEach(modal => {
+                if (event.target === modal) {
+                    modal.style.display = 'none';
+                }
+            });
+        }
+
+        // ============================================================================
+        // SYSTÈME DE GÉNÉRATION AUTOMATIQUE DE COURRIERS PSI AFRICA
+        // ============================================================================
+
+        // Mentions légales obligatoires
+        const PSI_LEGAL = "PSI Africa assiste à la préparation du dossier. Les décisions appartiennent aux ambassades/consulats. Frais d'assistance non remboursables après lancement.";
+
+        // Templates par statut
+        const STATUS_TEMPLATES = {
+            "nouveau": {
+                email: {
+                    objet: "Accusé de réception — Dossier {{dossier.reference}}",
+                    preheader: "Prochaines étapes et checklist.",
+                    corps_html: `<p>Bonjour {{client.civilite}} {{client.nom}},</p>
+                        <p>Nous accusons réception de votre dossier {{dossier.reference}} ({{dossier.destination}} — {{dossier.type_visa}}).</p>
+                        <p>Prochaines étapes :</p><ul>
+                        <li>Compléter/Remettre les pièces manquantes (voir checklist)</li>
+                        <li>Régler les frais d'assistance si non fait</li>
+                        <li>Planifier le rendez-vous si nécessaire</li></ul>
+                        <p>Checklist : <a href='{{dossier.checklist_url}}'>Ouvrir</a></p>
+                        <p><small>${PSI_LEGAL}</small></p>`,
+                    attachments: ["{{dossier.checklist_url}}"],
+                    cta_principal: { texte: "Ouvrir la checklist", url: "{{dossier.checklist_url}}" },
+                    pdf_title: "Nouveau-{{dossier.reference}}"
+                },
+                whatsapp: {
+                    message: `Bonjour {{client.civilite}} {{client.nom}},
+Nous avons reçu votre dossier {{dossier.reference}} ({{dossier.destination}} — {{dossier.type_visa}}).
+Étapes: pièces (checklist), paiement, RDV si requis.
+Checklist 👉 {{dossier.checklist_url}}
+PSI Africa — {{marque.contact}}`
+                },
+                sms: {
+                    message: "PSI Africa: dossier {{dossier.reference}} reçu. Étapes: pièces, paiement, RDV. Checklist: {{dossier.checklist_url}}"
+                },
+                meta: {
+                    etape: "Nouveau",
+                    actions_client: ["Compléter pièces", "Règlement frais", "Planifier RDV"],
+                    relance_auto_dans_jours: 3
+                }
+            },
+
+            "en-cours": {
+                email: {
+                    objet: "Traitement en cours — Dossier {{dossier.reference}}",
+                    preheader: "Ce que nous traitons et ce que nous attendons de vous.",
+                    corps_html: `<p>Bonjour {{client.civilite}} {{client.nom}},</p>
+                        <p>Votre dossier est en cours de traitement. Nous gérons les vérifications et la préparation des formulaires.</p>
+                        <p>De votre côté :</p><ul>
+                        <li>Transmettre les pièces listées si manquantes</li>
+                        <li>Valider les informations d'état civil et voyage</li></ul>
+                        <p><small>${PSI_LEGAL}</small></p>`,
+                    attachments: [],
+                    cta_principal: { texte: "Voir les pièces demandées", url: "{{dossier.checklist_url}}" },
+                    pdf_title: "EnCours-{{dossier.reference}}"
+                },
+                whatsapp: {
+                    message: `Bonjour {{client.civilite}} {{client.nom}},
+Votre dossier {{dossier.reference}} est en cours. Merci d'envoyer les pièces manquantes et de valider les infos.
+PSI Africa — {{marque.contact}}`
+                },
+                sms: {
+                    message: "Dossier {{dossier.reference}} en cours. Merci d'envoyer les pièces manquantes/valider les infos. PSI Africa."
+                },
+                meta: {
+                    etape: "En cours",
+                    actions_client: ["Envoyer pièces", "Valider infos"],
+                    relance_auto_dans_jours: 4
+                }
+            },
+
+            "attente": {
+                email: {
+                    objet: "En attente d'éléments — Dossier {{dossier.reference}}",
+                    preheader: "Liste des éléments requis et délai indicatif.",
+                    corps_html: `<p>Bonjour {{client.civilite}} {{client.nom}},</p>
+                        <p>Nous sommes en attente des éléments suivants :</p><ul><li>{{pieces_manquantes_list}}</li></ul>
+                        <p>Délai indicatif : {{dossier.delai_estime_jours}} jours après réception complète.</p>
+                        <p><small>${PSI_LEGAL}</small></p>`,
+                    attachments: [],
+                    cta_principal: { texte: "Envoyer les éléments", url: "{{marque.contact}}" },
+                    pdf_title: "Attente-{{dossier.reference}}"
+                },
+                whatsapp: {
+                    message: `Bonjour {{client.civilite}} {{client.nom}},
+En attente pour {{dossier.reference}} : {{pieces_manquantes_inline}}.
+Délai estimé: {{dossier.delai_estime_jours}} j après réception.
+PSI Africa — {{marque.contact}}`
+                },
+                sms: {
+                    message: "Dossier {{dossier.reference}}: en attente de {{pieces_manquantes_inline}}. Dépôt = reprise traitement. PSI Africa."
+                },
+                meta: {
+                    etape: "Attente",
+                    actions_client: ["Transmettre éléments listés"],
+                    relance_auto_dans_jours: 3
+                }
+            },
+
+            "rdv-confirme": {
+                email: {
+                    objet: "RDV confirmé — {{dossier.destination}} ({{dossier.reference}})",
+                    preheader: "Date, lieu, pièces à apporter et consignes.",
+                    corps_html: `<p>Bonjour {{client.civilite}} {{client.nom}},</p>
+                        <p>Votre rendez-vous est confirmé le <b>{{dossier.date_rdv}}</b> à <b>{{dossier.lieu_rdv}}</b>.</p>
+                        <p>À apporter :</p><ul>
+                        <li>Passeport + formulaires signés</li>
+                        <li>Justificatifs financiers</li>
+                        <li>Preuves d'emploi/études</li>
+                        <li>Assurance si exigée</li></ul>
+                        <p>Checklist : <a href='{{dossier.checklist_url}}'>Ouvrir</a></p>
+                        <p><small>${PSI_LEGAL}</small></p>`,
+                    attachments: ["{{dossier.checklist_url}}"],
+                    cta_principal: { texte: "Ouvrir la checklist", url: "{{dossier.checklist_url}}" },
+                    pdf_title: "RDV-{{dossier.reference}}"
+                },
+                whatsapp: {
+                    message: `Bonjour {{client.civilite}} {{client.nom}},
+RDV confirmé le {{dossier.date_rdv}} ({{dossier.lieu_rdv}}).
+Pièces : passeport, formulaires, justificatifs financiers, emploi/études, assurance (si requis).
+Checklist 👉 {{dossier.checklist_url}}
+Décision par le consulat. PSI Africa — {{marque.contact}}`
+                },
+                sms: {
+                    message: "RDV {{dossier.reference}} le {{dossier.date_rdv}} ({{dossier.lieu_rdv}}). Apportez les pièces. Checklist: {{dossier.checklist_url}}"
+                },
+                ics_optional: `BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:PSI Africa
+BEGIN:VEVENT
+SUMMARY:RDV Visa {{dossier.reference}}
+DTSTART:{{ics_dtstart_utc}}
+LOCATION:{{dossier.lieu_rdv}}
+DESCRIPTION:Rendez-vous pour dossier visa {{dossier.destination}} - {{dossier.type_visa}}
+END:VEVENT
+END:VCALENDAR`,
+                meta: {
+                    etape: "RDV confirmé",
+                    actions_client: ["Préparer pièces", "Arriver 15 min en avance"],
+                    relance_auto_dans_jours: 2
+                }
+            },
+
+            "biometrie-effectuee": {
+                email: {
+                    objet: "Biométrie effectuée — Dossier {{dossier.reference}}",
+                    preheader: "Prochaine étape : attente de décision.",
+                    corps_html: `<p>Bonjour {{client.civilite}} {{client.nom}},</p>
+                        <p>La biométrie est enregistrée. Prochaine étape : décision de l'autorité consulaire.</p>
+                        <p>Délai moyen (indicatif) : {{dossier.delai_estime_jours}} jours.</p>
+                        <p><small>${PSI_LEGAL}</small></p>`,
+                    attachments: [],
+                    cta_principal: { texte: "Questions fréquentes", url: "{{marque.contact}}" },
+                    pdf_title: "Biometrie-{{dossier.reference}}"
+                },
+                whatsapp: {
+                    message: `Bonjour {{client.civilite}} {{client.nom}},
+Biométrie effectuée pour {{dossier.reference}}. En attente de décision (≈{{dossier.delai_estime_jours}} j).
+PSI Africa — {{marque.contact}}`
+                },
+                sms: {
+                    message: "Biométrie ok — {{dossier.reference}}. En attente de décision (≈{{dossier.delai_estime_jours}} j). PSI Africa."
+                },
+                meta: {
+                    etape: "Biométrie effectuée",
+                    actions_client: ["Rester joignable", "Surveiller notifications"],
+                    relance_auto_dans_jours: 5
+                }
+            },
+
+            "analyse-en-cours": {
+                email: {
+                    objet: "Analyse consulaire en cours — {{dossier.reference}}",
+                    preheader: "Nous suivons votre dossier.",
+                    corps_html: `<p>Bonjour {{client.civilite}} {{client.nom}},</p>
+                        <p>Votre dossier est en analyse auprès de l'autorité compétente. Nous assurons le suivi.</p>
+                        <p><small>${PSI_LEGAL}</small></p>`,
+                    attachments: [],
+                    cta_principal: { texte: "Contacter l'agence", url: "{{marque.contact}}" },
+                    pdf_title: "Analyse-{{dossier.reference}}"
+                },
+                whatsapp: {
+                    message: `Bonjour {{client.civilite}} {{client.nom}},
+Votre dossier {{dossier.reference}} est en analyse. Nous suivons la progression.
+PSI Africa — {{marque.contact}}`
+                },
+                sms: { 
+                    message: "Dossier {{dossier.reference}} en analyse. Nous vous tenons informé. PSI Africa." 
+                },
+                meta: {
+                    etape: "Analyse en cours",
+                    actions_client: ["Disponibilité téléphone/email"],
+                    relance_auto_dans_jours: 7
+                }
+            },
+
+            "decision-disponible": {
+                email: {
+                    objet: "Décision disponible — Dossier {{dossier.reference}}",
+                    preheader: "Merci de nous contacter pour la remise.",
+                    corps_html: `<p>Bonjour {{client.civilite}} {{client.nom}},</p>
+                        <p>La décision concernant votre dossier est disponible.</p>
+                        <p>Merci de nous contacter pour la remise et les suites (selon issue).</p>
+                        <p><small>${PSI_LEGAL}</small></p>`,
+                    attachments: [],
+                    cta_principal: { texte: "Organiser la remise", url: "{{marque.contact}}" },
+                    pdf_title: "Decision-{{dossier.reference}}"
+                },
+                whatsapp: {
+                    message: `Bonjour {{client.civilite}} {{client.nom}},
+Décision disponible pour {{dossier.reference}}. Contactez-nous pour la remise.
+PSI Africa — {{marque.contact}}`
+                },
+                sms: { 
+                    message: "Décision disponible — {{dossier.reference}}. Contactez PSI Africa pour la remise." 
+                },
+                meta: {
+                    etape: "Décision disponible",
+                    actions_client: ["Contacter agence", "Planifier remise"],
+                    relance_auto_dans_jours: 2
+                }
+            },
+
+            "approuve": {
+                email: {
+                    objet: "Visa approuvé — {{dossier.reference}}",
+                    preheader: "Étapes post-visa (assurance, billet, check).",
+                    corps_html: `<p>Bonjour {{client.civilite}} {{client.nom}},</p>
+                        <p>Bonne nouvelle : votre visa a été approuvé.</p>
+                        <p>Prochaines étapes :</p><ul>
+                        <li>Vérifier l'orthographe et les dates sur le visa</li>
+                        <li>Souscrire assurance, réserver billet/hébergement</li>
+                        <li>Préparer documents de voyage</li></ul>
+                        <p><small>${PSI_LEGAL}</small></p>`,
+                    attachments: [],
+                    cta_principal: { texte: "Besoin d'assistance voyage ?", url: "{{marque.contact}}" },
+                    pdf_title: "Approuve-{{dossier.reference}}"
+                },
+                whatsapp: {
+                    message: `Félicitations {{client.civilite}} {{client.nom}} 🎉
+Visa approuvé pour {{dossier.reference}}. Vérifiez orthographe/dates, assurance, billet, hébergement.
+PSI Africa — {{marque.contact}}`
+                },
+                sms: { 
+                    message: "Visa approuvé — {{dossier.reference}}. Vérifiez le visa et préparez le voyage. PSI Africa." 
+                },
+                meta: {
+                    etape: "Approuvé",
+                    actions_client: ["Vérifier visa", "Assurance/billet/hébergement"],
+                    relance_auto_dans_jours: 1
+                }
+            },
+
+            "refuse": {
+                email: {
+                    objet: "Décision défavorable — {{dossier.reference}}",
+                    preheader: "Options réalistes pour la suite.",
+                    corps_html: `<p>Bonjour {{client.civilite}} {{client.nom}},</p>
+                        <p>La décision relative à votre dossier n'est pas favorable.</p>
+                        <p>Options possibles :</p><ul>
+                        <li>Analyser les motifs et renforcer les justificatifs</li>
+                        <li>Évaluer un recours si prévu par la procédure</li>
+                        <li>Envisager une alternative (type de visa/destination)</li></ul>
+                        <p><small>${PSI_LEGAL}</small></p>`,
+                    attachments: [],
+                    cta_principal: { texte: "Demander un rendez-vous d'évaluation", url: "{{marque.contact}}" },
+                    pdf_title: "Refuse-{{dossier.reference}}"
+                },
+                whatsapp: {
+                    message: `Bonjour {{client.civilite}} {{client.nom}},
+Décision défavorable pour {{dossier.reference}}.
+On peut analyser les motifs, renforcer le dossier ou envisager une alternative.
+Souhaitez-vous un RDV d'évaluation ? {{marque.contact}}`
+                },
+                sms: { 
+                    message: "Décision défavorable — {{dossier.reference}}. Contactez-nous pour options réalistes. PSI Africa." 
+                },
+                meta: {
+                    etape: "Refusé",
+                    actions_client: ["Prendre RDV d'évaluation"],
+                    relance_auto_dans_jours: 3
+                }
+            },
+
+            "passeport-recupere": {
+                email: {
+                    objet: "Passeport récupéré — {{dossier.reference}}",
+                    preheader: "Modalités de remise et vérifications.",
+                    corps_html: `<p>Bonjour {{client.civilite}} {{client.nom}},</p>
+                        <p>Votre passeport a été récupéré.</p>
+                        <p>Modalités de remise : à l'agence (pièce d'identité) ou selon arrangement convenu.</p>
+                        <p>Merci de vérifier l'orthographe de votre nom et, le cas échéant, les mentions de visa.</p>
+                        <p><small>${PSI_LEGAL}</small></p>`,
+                    attachments: [],
+                    cta_principal: { texte: "Fixer un créneau de remise", url: "{{marque.contact}}" },
+                    pdf_title: "Passeport-{{dossier.reference}}"
+                },
+                whatsapp: {
+                    message: `Bonjour {{client.civilite}} {{client.nom}},
+Passeport récupéré pour {{dossier.reference}}. Voir modalités de remise avec l'agence.
+PSI Africa — {{marque.contact}}`
+                },
+                sms: { 
+                    message: "Passeport récupéré — {{dossier.reference}}. Contactez l'agence pour la remise. PSI Africa." 
+                },
+                meta: {
+                    etape: "Passeport récupéré",
+                    actions_client: ["Planifier remise", "Vérifier mentions"],
+                    relance_auto_dans_jours: 2
+                }
+            }
+        };
+
+        // Spécificités par destination
+        const DEST_OVERRIDES = {
+            "Schengen": {
+                note_destination: "<p><b>Spécifique Schengen :</b> moyens financiers, assurance voyage, hébergement/preuve d'accueil souvent requis.</p>"
+            },
+            "USA": {
+                note_destination: "<p><b>Spécifique USA :</b> DS-160, prise de rendez-vous entretien, cohérence du projet de voyage, historique voyages.</p>"
+            },
+            "Canada": {
+                note_destination: "<p><b>Spécifique Canada :</b> biométrie fréquente, preuves de ressources et d'ancrage, délais variables.</p>"
+            },
+            "Chine": {
+                note_destination: "<p><b>Spécifique Chine :</b> catégories L/M/X ; invitation/hébergement selon type, photos au format demandé.</p>"
+            },
+            "Maroc": {
+                note_destination: "<p><b>Spécifique Maroc :</b> justificatifs d'hébergement, preuves de ressources, RDV préalable.</p>"
+            }
+        };
+
+        // Configuration marque
+        const PSI_BRAND = {
+            nom: "PSI Africa",
+            signature: "L'équipe PSI Africa",
+            contact: "support@psiafrica.ci | +225 XX XX XX XX",
+            adresse: "Abidjan — Côte d'Ivoire",
+            mentions_legales: PSI_LEGAL
+        };
+
+        // Helpers de templating
+        function tmpl(str, ctx) {
+            return (str || "").replace(/\{\{([^}]+)\}\}/g, (_, path) => {
+                try {
+                    return path.trim().split('.').reduce((o,k)=>o?.[k], ctx) ?? "";
+                } catch { return ""; }
+            });
+        }
+
+        function listPieces(pieces) {
+            if (!Array.isArray(pieces) || !pieces.length) return "—";
+            return pieces.map(x=>x).join("</li><li>");
+        }
+
+        function inlinePieces(pieces) {
+            if (!Array.isArray(pieces) || !pieces.length) return "—";
+            return pieces.join(", ");
+        }
+
+        function isoToUtcBasic(dt) {
+            if(!dt) return "";
+            return dt.replaceAll("-","") + "T090000Z";
+        }
+
+        // Fonction principale de génération de courriers
+        function buildMessage(ctx) {
+            const { dossier } = ctx;
+            const base = STATUS_TEMPLATES[dossier.statut];
+            const dest = DEST_OVERRIDES[dossier.destination] || {};
+            if (!base) return null;
+
+            const email = JSON.parse(JSON.stringify(base.email));
+            const whatsapp = JSON.parse(JSON.stringify(base.whatsapp));
+            const sms = JSON.parse(JSON.stringify(base.sms));
+            const meta = JSON.parse(JSON.stringify(base.meta));
+            let ics = base.ics_optional || null;
+
+            // Variables pour le templating
+            const vars = {
+                ...ctx,
+                pieces_manquantes_list: listPieces(dossier.pieces_manquantes || []),
+                pieces_manquantes_inline: inlinePieces(dossier.pieces_manquantes || []),
+                ics_dtstart_utc: isoToUtcBasic(dossier.date_rdv)
+            };
+
+            // Ajout de la note destination pour l'email
+            if (dest.note_destination && email.corps_html) {
+                email.corps_html = email.corps_html.replace(
+                    `<p><small>${PSI_LEGAL}</small></p>`,
+                    `${dest.note_destination}<p><small>${PSI_LEGAL}</small></p>`
+                );
+            }
+
+            // Templating global
+            email.objet = tmpl(email.objet, vars);
+            email.preheader = tmpl(email.preheader, vars);
+            email.corps_html = tmpl(email.corps_html, vars);
+            email.pdf_title = tmpl(email.pdf_title, vars);
+            if (email.cta_principal) {
+                email.cta_principal.texte = tmpl(email.cta_principal.texte, vars);
+                email.cta_principal.url = tmpl(email.cta_principal.url, vars);
+            }
+            if (Array.isArray(email.attachments)) {
+                email.attachments = email.attachments.map(a => tmpl(a, vars)).filter(a => a !== "");
+            }
+
+            whatsapp.message = tmpl(whatsapp.message, vars);
+            whatsapp.click_to_chat_url = `https://wa.me/${(ctx.client.telephone || '').replace(/\D/g,'')}?text=${encodeURIComponent(whatsapp.message)}`;
+
+            sms.message = tmpl(sms.message, vars);
+            sms.short_link = sms.short_link || "";
+
+            if (ics) ics = tmpl(ics, vars);
+
+            meta.etape = tmpl(meta.etape, vars);
+
+            return { email, whatsapp, sms, ics_optional: ics, meta, policy_ok: true };
+        }
+
+        // Fonctions de gestion des courriers dans l'UI
+        function genererCourriers(dossierId) {
+            const dossier = dossiers.find(d => d.id === dossierId);
+            const client = clients.find(c => c.id === dossier.clientId);
+            
+            if (!dossier || !client) {
+                alert('❌ Erreur: dossier ou client introuvable');
+                return;
+            }
+
+            const ctx = {
+                client: {
+                    civilite: "M./Mme",
+                    nom: client.nom,
+                    prenom: client.prenom,
+                    telephone: client.telephone,
+                    email: client.email,
+                    pays_residence: getPaysName(client.paysResidence),
+                    langue: "fr"
+                },
+                dossier: {
+                    reference: dossier.id,
+                    destination: dossier.paysDestination,
+                    type_visa: dossier.typeVisa,
+                    statut: dossier.statut,
+                    prochaine_etape: "Selon statut",
+                    date_rdv: dossier.rdvDate,
+                    lieu_rdv: dossier.centreDepot,
+                    delai_estime_jours: 15,
+                    pieces_manquantes: ["Attestation bancaire", "Photo conforme"],
+                    checklist_url: "https://psiafrica.ci/checklist.pdf",
+                    ton: "empathique",
+                    canaux: ["email","whatsapp","sms"]
+                },
+                marque: PSI_BRAND,
+                ui_policy: {
+                    respect_interface: true,
+                    respect_procedures: true,
+                    render_target: "modale_existante_courriers",
+                    no_backend_send: true
+                }
+            };
+
+            const courriers = buildMessage(ctx);
+            if (courriers) {
+                afficherCourriers(courriers, dossier.statut);
+                hideModal('dossierDetailModal');
+            } else {
+                alert('❌ Erreur: impossible de générer les courriers pour ce statut');
+            }
+        }
+
+        function afficherCourriers(courriers, statut) {
+            document.getElementById('courriersStatut').textContent = getStatusLabel(statut);
+            
+            // Email
+            document.getElementById('emailObjetInput').value = courriers.email.objet;
+            document.getElementById('emailPreheader').value = courriers.email.preheader;
+            document.getElementById('emailContent').innerHTML = courriers.email.corps_html;
+            document.getElementById('emailAttachments').innerHTML = courriers.email.attachments.length ? 
+                courriers.email.attachments.map(att => `<a href="${att}" target="_blank">📎 ${att}</a>`).join('<br>') : 
+                'Aucune pièce jointe';
+
+            // WhatsApp
+            document.getElementById('whatsappMessage').value = courriers.whatsapp.message;
+            document.getElementById('whatsappUrl').value = courriers.whatsapp.click_to_chat_url;
+
+            // SMS
+            document.getElementById('smsMessage').value = courriers.sms.message;
+            document.getElementById('smsLength').textContent = courriers.sms.message.length;
+            document.getElementById('smsShortLink').value = courriers.sms.short_link || 'https://lnk.to/abcd';
+
+            // ICS (si disponible)
+            if (courriers.ics_optional) {
+                document.getElementById('icsContent').value = courriers.ics_optional;
+                document.getElementById('icsTab').style.display = 'block';
+            } else {
+                document.getElementById('icsTab').style.display = 'none';
+            }
+
+            // Meta
+            document.getElementById('metaEtape').textContent = courriers.meta.etape;
+            document.getElementById('metaRelance').textContent = courriers.meta.relance_auto_dans_jours;
+            document.getElementById('metaActions').innerHTML = courriers.meta.actions_client.map(action => `<li>${action}</li>`).join('');
+
+            // Afficher la modale
+            showModal('courriersModal');
+            showCourrierTab('email');
+        }
+
+        function showCourrierTab(tabName) {
+            document.querySelectorAll('.courrier-content').forEach(tab => {
+                tab.classList.remove('active');
+            });
+            document.querySelectorAll('#courriersModal .nav-tab').forEach(tab => {
+                tab.classList.remove('active');
+            });
+
+            document.getElementById(tabName + 'Courrier').classList.add('active');
+            event.target.classList.add('active');
+        }
+
+        function copyToClipboard(elementId) {
+            const element = document.getElementById(elementId);
+            let text = '';
+            
+            if (element.tagName === 'TEXTAREA' || element.tagName === 'INPUT') {
+                text = element.value;
+            } else {
+                text = element.textContent || element.innerText;
+            }
+
+            navigator.clipboard.writeText(text).then(() => {
+                // Feedback visuel
+                const originalBg = element.style.background;
+                element.classList.add('copy-success');
+                setTimeout(() => {
+                    element.classList.remove('copy-success');
+                }, 1000);
+                
+                // Toast notification
+                showToast('📋 Copié dans le presse-papiers !');
+            }).catch(() => {
+                alert('📋 Texte copié (fallback)');
+            });
+        }
+
+        function openWhatsApp() {
+            const url = document.getElementById('whatsappUrl').value;
+            if (url) {
+                window.open(url, '_blank');
+            }
+        }
+
+        function downloadIcs() {
+            const icsContent = document.getElementById('icsContent').value;
+            if (!icsContent) return;
+
+            const blob = new Blob([icsContent], { type: 'text/calendar' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'rdv-visa.ics';
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+        }
+
+        // Fonctions de gestion du changement de statut
+        function changerStatut(dossierId) {
+            const dossier = dossiers.find(d => d.id === dossierId);
+            if (!dossier) return;
+
+            document.getElementById('statutDossierId').textContent = dossierId;
+            document.getElementById('statutActuel').value = getStatusLabel(dossier.statut);
+            document.getElementById('nouveauStatut').value = '';
+            previewStatutChange();
+            
+            hideModal('dossierDetailModal');
+            showModal('changerStatutModal');
+        }
+
+        function previewStatutChange() {
+            const nouveauStatut = document.getElementById('nouveauStatut').value;
+            
+            // Masquer tous les champs conditionnels
+            document.getElementById('rdvFields').style.display = 'none';
+            document.getElementById('piecesManquantesFields').style.display = 'none';
+            
+            // Afficher les champs selon le statut
+            if (nouveauStatut === 'rdv-confirme') {
+                document.getElementById('rdvFields').style.display = 'block';
+            } else if (nouveauStatut === 'attente') {
+                document.getElementById('piecesManquantesFields').style.display = 'block';
+            }
+        }
+
+        function confirmerChangementStatut() {
+            const dossierId = document.getElementById('statutDossierId').textContent;
+            const nouveauStatut = document.getElementById('nouveauStatut').value;
+            
+            if (!nouveauStatut) {
+                alert('⚠️ Veuillez sélectionner un nouveau statut');
+                return;
+            }
+
+            const dossier = dossiers.find(d => d.id === dossierId);
+            if (!dossier) return;
+
+            // Mettre à jour le dossier
+            const ancienStatut = dossier.statut;
+            dossier.statut = nouveauStatut;
+
+            // Champs conditionnels
+            if (nouveauStatut === 'rdv-confirme') {
+                dossier.rdvDate = document.getElementById('dateRdv').value;
+                dossier.centreDepot = document.getElementById('lieuRdv').value || dossier.centreDepot;
+            }
+
+            if (nouveauStatut === 'attente') {
+                const piecesText = document.getElementById('piecesManquantes').value;
+                dossier.pieces_manquantes = piecesText ? piecesText.split('\n').filter(p => p.trim()) : [];
+            }
+
+            // Rafraîchir les tableaux
+            refreshAllTables();
+
+            // Générer les courriers automatiquement
+            hideModal('changerStatutModal');
+            genererCourriers(dossierId);
+
+            // Hook onStatusChange
+            onStatusChange(dossierId, ancienStatut, nouveauStatut);
+        }
+
+        function planifierRdv(dossierId) {
+            const dateRdv = prompt('📅 Date du RDV (YYYY-MM-DD):');
+            const lieuRdv = prompt('📍 Lieu du RDV:', 'TLS Abidjan');
+            
+            if (dateRdv && lieuRdv) {
+                const dossier = dossiers.find(d => d.id === dossierId);
+                if (dossier) {
+                    dossier.rdvDate = dateRdv;
+                    dossier.centreDepot = lieuRdv;
+                    dossier.statut = 'rdv-confirme';
+                    
+                    refreshAllTables();
+                    hideModal('dossierDetailModal');
+                    
+                    // Hook onRdvConfirmed
+                    onRdvConfirmed(dossierId, dateRdv, lieuRdv);
+                    
+                    // Générer courriers automatiquement
+                    genererCourriers(dossierId);
+                }
+            }
+        }
+
+        // Hooks du CRM
+        function onStatusChange(dossierRef, oldStatus, newStatus) {
+            console.log(`🔄 Hook onStatusChange: ${dossierRef} ${oldStatus} → ${newStatus}`);
+            // Ici on pourrait déclencher d'autres actions automatiques
+        }
+
+        function onRdvConfirmed(dossierRef, date, lieu) {
+            console.log(`📅 Hook onRdvConfirmed: ${dossierRef} le ${date} à ${lieu}`);
+        }
+
+        function onChecklistGenerated(dossierRef, url) {
+            console.log(`📋 Hook onChecklistGenerated: ${dossierRef} → ${url}`);
+        }
+
+        function onDocsMissing(dossierRef, pieces) {
+            console.log(`📄 Hook onDocsMissing: ${dossierRef} → ${pieces.join(', ')}`);
+        }
+
+        function onDecisionAvailable(dossierRef, decision) {
+            console.log(`⚖️ Hook onDecisionAvailable: ${dossierRef} → ${decision}`);
+        }
+
+        // ============================================================================
+        // MOTEUR DE PROFILAGE VISA AVANCÉ MULTI-PAYS PSI AFRICA
+        // ============================================================================
+
+        // Configuration des pays et types de visa
+        const DESTINATION_CONFIG = {
+            "France": {
+                "Schengen": true,
+                "types": {
+                    "Tourisme": {
+                        "sous_type": "Schengen C",
+                        "fonds_min_fcfa": 1500000,
+                        "assurance_obligatoire": true,
+                        "hebergement_accepte": ["hotel","invitation","location"],
+                        "documents_cle": ["releves_bancaires_3m","attestation_employeur","reservations","assurance_voyage"],
+                        "bonus": {"historique_schengen": 8, "revenu_stable": 6},
+                        "malus": {"assurance_absente": -10, "fonds_insuffisants": -12, "hebergement_non_prouve": -8},
+                        "sla_indicatif_jours": 15
+                    },
+                    "Affaires": { 
+                        "sous_type": "Schengen C",
+                        "assurance_obligatoire": true, 
+                        "invitation_entreprise": true, 
+                        "sla_indicatif_jours": 12,
+                        "fonds_min_fcfa": 2000000
+                    },
+                    "Etudes": {
+                        "sous_type": "Schengen D",
+                        "preuve_admission": true,
+                        "fonds_min_fcfa": 4000000,
+                        "sla_indicatif_jours": 30
+                    }
+                }
+            },
+            "Belgique": {"Schengen": true, "types": {"Tourisme": {"sous_type": "Schengen C", "fonds_min_fcfa": 1500000, "assurance_obligatoire": true, "sla_indicatif_jours": 15}, "Affaires": {"sous_type": "Schengen C", "invitation_entreprise": true, "sla_indicatif_jours": 12}}},
+            "Espagne": {"Schengen": true, "types": {"Tourisme": {"sous_type": "Schengen C", "fonds_min_fcfa": 1400000, "assurance_obligatoire": true, "sla_indicatif_jours": 20}}},
+            "Portugal": {"Schengen": true, "types": {"Tourisme": {"sous_type": "Schengen C", "fonds_min_fcfa": 1300000, "assurance_obligatoire": true, "sla_indicatif_jours": 18}}},
+            "Suisse": {"Schengen": true, "types": {"Tourisme": {"sous_type": "Schengen C", "fonds_min_fcfa": 2000000, "assurance_obligatoire": true, "sla_indicatif_jours": 15}}},
+            "Pologne": {"Schengen": true, "types": {"Tourisme": {"sous_type": "Schengen C", "fonds_min_fcfa": 1200000, "assurance_obligatoire": true, "sla_indicatif_jours": 15}}},
+            "Allemagne": {"Schengen": true, "types": {"Tourisme": {"sous_type": "Schengen C", "fonds_min_fcfa": 1600000, "assurance_obligatoire": true, "sla_indicatif_jours": 15}, "Affaires": {"sous_type": "Schengen C", "invitation_entreprise": true, "sla_indicatif_jours": 10}}},
+            "Luxembourg": {"Schengen": true, "types": {"Tourisme": {"sous_type": "Schengen C", "fonds_min_fcfa": 1800000, "assurance_obligatoire": true, "sla_indicatif_jours": 12}}},
+            "Italie": {"Schengen": true, "types": {"Tourisme": {"sous_type": "Schengen C", "fonds_min_fcfa": 1500000, "assurance_obligatoire": true, "sla_indicatif_jours": 20}}},
+            "Autriche": {"Schengen": true, "types": {"Tourisme": {"sous_type": "Schengen C", "fonds_min_fcfa": 1700000, "assurance_obligatoire": true, "sla_indicatif_jours": 15}}},
+            "Suède": {"Schengen": true, "types": {"Tourisme": {"sous_type": "Schengen C", "fonds_min_fcfa": 1800000, "assurance_obligatoire": true, "sla_indicatif_jours": 18}}},
+            "Norvège": {"Schengen": true, "types": {"Tourisme": {"sous_type": "Schengen C", "fonds_min_fcfa": 2200000, "assurance_obligatoire": true, "sla_indicatif_jours": 15}}},
+            "Finlande": {"Schengen": true, "types": {"Tourisme": {"sous_type": "Schengen C", "fonds_min_fcfa": 1900000, "assurance_obligatoire": true, "sla_indicatif_jours": 15}}},
+            "Lituanie": {"Schengen": true, "types": {"Tourisme": {"sous_type": "Schengen C", "fonds_min_fcfa": 1100000, "assurance_obligatoire": true, "sla_indicatif_jours": 15}}},
+            "Islande": {"Schengen": true, "types": {"Tourisme": {"sous_type": "Schengen C", "fonds_min_fcfa": 2000000, "assurance_obligatoire": true, "sla_indicatif_jours": 15}}},
+
+            "Chine": {
+                "types": {
+                    "Tourisme": {"sous_type":"L","assurance_obligatoire": false, "invitation": false, "sla_indicatif_jours": 10, "fonds_min_fcfa": 1200000},
+                    "Affaires": {"sous_type":"M","invitation_entreprise": true, "sla_indicatif_jours": 8, "fonds_min_fcfa": 1800000},
+                    "Etudes": {"sous_type":"X","preuve_admission": true, "fonds_min_fcfa": 3000000, "sla_indicatif_jours": 15}
+                }
+            },
+
+            "Canada": {
+                "types": {
+                    "Tourisme": {"categorie":"Visiteur","biometrie_probable": true, "fonds_min_fcfa": 3000000, "sla_indicatif_jours": 30},
+                    "Etudes": {"preuve_admission": true, "fonds_min_fcfa": 6000000, "sla_indicatif_jours": 45},
+                    "Travail": {"work_permit": true, "fonds_min_fcfa": 4000000, "sla_indicatif_jours": 60}
+                }
+            },
+
+            "USA": {
+                "types": {
+                    "Tourisme": {"sous_type":"B2","entretien_possible": true, "coherence_itineraire": true, "fonds_min_fcfa": 4000000, "sla_indicatif_jours": 21},
+                    "Affaires": {"sous_type":"B1","invitation": true, "fonds_min_fcfa": 5000000, "sla_indicatif_jours": 21},
+                    "Etudes": {"sous_type":"F/J","i20_ds2019": true, "fonds_min_fcfa": 8000000, "sla_indicatif_jours": 30}
+                }
+            },
+
+            "Australie": {"types": {"Tourisme": {"en_ligne_probable": true, "fonds_min_fcfa": 3500000, "sla_indicatif_jours": 25}}},
+            "Nouvelle-Zelande": {"types": {"Tourisme": {"en_ligne_probable": true, "fonds_min_fcfa": 3200000, "sla_indicatif_jours": 20}}},
+            "Japon": {"types": {"Tourisme": {"itineraires_detail": true, "fonds_min_fcfa": 2000000, "sla_indicatif_jours": 10}}},
+            "Dubai": {"types": {"Tourisme": {"evisa_probable": true, "fonds_min_fcfa": 1500000, "sla_indicatif_jours": 5}, "Affaires": {"invitation": true, "fonds_min_fcfa": 2000000, "sla_indicatif_jours": 7}}},
+            "Singapour": {"types": {"Tourisme": {"pre_autorisation_possible": true, "fonds_min_fcfa": 2500000, "sla_indicatif_jours": 7}}},
+            "Maroc": {"types": {"Tourisme": {"hebergement_justifie": true, "fonds_min_fcfa": 800000, "sla_indicatif_jours": 10}}},
+            "Egypte": {"types": {"Tourisme": {"evisa_possible": true, "fonds_min_fcfa": 1000000, "sla_indicatif_jours": 7}}},
+            "Afrique du Sud": {"types": {"Tourisme": {"fonds_min_fcfa": 1500000, "sla_indicatif_jours": 15}}},
+            "Tanzanie": {"types": {"Tourisme": {"visa_on_arrival_possible": true, "fonds_min_fcfa": 800000, "sla_indicatif_jours": 3}}},
+            "Bresil": {"types": {"Tourisme": {"billets_et_retour": true, "fonds_min_fcfa": 2000000, "sla_indicatif_jours": 15}}}
+        };
+
+        // Types de visa par défaut
+        const TYPES_DEFAUT = ["Tourisme", "Affaires", "Etudes", "Transit", "Visite_familiale", "Travail", "Mission", "Stage"];
+
+        // Stockage des profils clients complets
+        let profilsClients = [];
+
+        // Gestion de l'interface de profilage
+        function chargerProfilClient() {
+            const clientId = parseInt(document.getElementById('profilageClient').value);
+            if (!clientId) {
+                document.getElementById('eligibilityResults').style.display = 'none';
+                return;
+            }
+
+            const client = clients.find(c => c.id === clientId);
+            const profil = profilsClients.find(p => p.clientId === clientId);
+            
+            if (client) {
+                document.getElementById('aperçuProfil').innerHTML = `
+                    <p><strong>Client:</strong> ${client.prenom} ${client.nom}</p>
+                    <p><strong>Résidence:</strong> ${client.villeResidence}, ${getPaysName(client.paysResidence)}</p>
+                    <p><strong>Revenus:</strong> ${client.revenus.toLocaleString()} FCFA/mois</p>
+                    <p><strong>Solde:</strong> ${client.soldeBancaire.toLocaleString()} FCFA</p>
+                    <p><strong>Profession:</strong> ${client.situationPro}</p>
+                    ${profil ? 
+                        '<p style="color: #27ae60;"><strong>✅ Profil complet disponible</strong></p>' : 
+                        '<p style="color: #f39c12;"><strong>⚠️ Profil basique uniquement</strong></p><button class="btn btn-primary" onclick="showModal(\'profilCompletModal\')">Compléter le profil</button>'
+                    }
+                `;
+                document.getElementById('eligibilityResults').style.display = 'block';
+            }
+        }
+
+        function updateTypesVisa() {
+            const destination = document.getElementById('destinationVisa').value;
+            const typeSelect = document.getElementById('typeVisa');
+            typeSelect.innerHTML = '<option value="">Choisir...</option>';
+
+            if (destination && DESTINATION_CONFIG[destination]) {
+                const typesDisponibles = Object.keys(DESTINATION_CONFIG[destination].types || {});
+                if (typesDisponibles.length > 0) {
+                    typesDisponibles.forEach(type => {
+                        const option = document.createElement('option');
+                        option.value = type;
+                        option.textContent = type;
+                        typeSelect.appendChild(option);
+                    });
+                } else {
+                    TYPES_DEFAUT.forEach(type => {
+                        const option = document.createElement('option');
+                        option.value = type;
+                        option.textContent = type;
+                        typeSelect.appendChild(option);
+                    });
+                }
+            }
+        }
+
+        // Gestion des onglets de profil
+        function showProfilTab(tabName) {
+            document.querySelectorAll('.profil-section').forEach(section => {
+                section.classList.remove('active');
+            });
+            document.querySelectorAll('#profilCompletModal .nav-tab').forEach(tab => {
+                tab.classList.remove('active');
+            });
+
+            document.getElementById(tabName + 'Profil').classList.add('active');
+            event.target.classList.add('active');
+        }
+
+        function toggleEmploiFields() {
+            const statut = document.getElementById('statutPro').value;
+            // Ici on pourrait cacher/montrer des champs selon le statut
+        }
+
+        function toggleSponsorFields() {
+            const sponsorExiste = document.getElementById('sponsorExiste').value === 'true';
+            document.getElementById('lienSponsorGroup').style.display = sponsorExiste ? 'block' : 'none';
+            document.getElementById('capaciteSponsorGroup').style.display = sponsorExiste ? 'block' : 'none';
+        }
+
+        function sauvegarderProfilComplet() {
+            const clientId = parseInt(document.getElementById('profilageClient').value);
+            if (!clientId) {
+                alert('⚠️ Veuillez d\'abord sélectionner un client');
+                return;
+            }
+
+            const profil = {
+                clientId: clientId,
+                identite: {
+                    civilite: document.getElementById('civilite').value,
+                    date_naissance: document.getElementById('dateNaissance').value,
+                    nationalite: document.getElementById('nationalite').value
+                },
+                etat_civil: {
+                    statut: document.getElementById('statutFamilial').value,
+                    enfants: parseInt(document.getElementById('enfants').value)
+                },
+                emploi: {
+                    statut: document.getElementById('statutPro').value,
+                    anciennete_mois: parseInt(document.getElementById('anciennete').value),
+                    revenu_mensuel_fcfa: parseInt(document.getElementById('revenuMensuel').value),
+                    employeur: document.getElementById('employeur').value,
+                    poste: document.getElementById('poste').value
+                },
+                banque: {
+                    solde_moyen_3m_fcfa: parseInt(document.getElementById('soldeMoyen').value),
+                    mouvements_reguliers: document.getElementById('mouvementsReguliers').value === 'true',
+                    preuves_fonds: document.getElementById('preuvesFonds').value
+                },
+                voyages: {
+                    historique: parseVoyages(document.getElementById('historiqueVoyages').value),
+                    visas_anterieurs: parseVisas(document.getElementById('visasAnterieurs').value)
+                },
+                liens_local: {
+                    biens: document.getElementById('logement').value,
+                    attaches_familiales: document.getElementById('attachesFamiliales').value === 'true',
+                    engagements: document.getElementById('engagements').value
+                },
+                sponsor: {
+                    existe: document.getElementById('sponsorExiste').value === 'true',
+                    lien: document.getElementById('lienSponsor').value,
+                    capacite_financiere: document.getElementById('capaciteSponsor').value
+                },
+                dossier: {
+                    coherence: "elevee",
+                    risques: "faible"
+                },
+                timestamp: new Date().toISOString()
+            };
+
+            // Remplacer ou ajouter le profil
+            const index = profilsClients.findIndex(p => p.clientId === clientId);
+            if (index >= 0) {
+                profilsClients[index] = profil;
+            } else {
+                profilsClients.push(profil);
+            }
+
+            hideModal('profilCompletModal');
+            chargerProfilClient();
+            showToast('✅ Profil sauvegardé avec succès !');
+        }
+
+        function parseVoyages(texte) {
+            if (!texte.trim()) return [];
+            return texte.split(',').map(item => {
+                const parts = item.trim().split(' ');
+                const annee = parts.pop();
+                const pays = parts.join(' ');
+                return { pays, annee: parseInt(annee) || new Date().getFullYear() };
+            });
+        }
+
+        function parseVisas(texte) {
+            if (!texte.trim()) return [];
+            return texte.split(',').map(visa => visa.trim());
+        }
+
+        // Moteur de profilage avancé
+        function lancerProfilageAvance() {
+            const clientId = parseInt(document.getElementById('profilageClient').value);
+            const destination = document.getElementById('destinationVisa').value;
+            const typeVisa = document.getElementById('typeVisa').value;
+            
+            if (!clientId || !destination || !typeVisa) {
+                alert('⚠️ Veuillez remplir tous les champs obligatoires');
+                return;
+            }
+
+            const client = clients.find(c => c.id === clientId);
+            const profil = profilsClients.find(p => p.clientId === clientId);
+
+            if (!profil) {
+                alert('⚠️ Profil complet requis. Veuillez compléter le profil client.');
+                return;
+            }
+
+            const demande = {
+                destination: destination,
+                type_visa: typeVisa,
+                duree_prevue_jours: parseInt(document.getElementById('dureePrevue').value),
+                periode_voyage: document.getElementById('periodeVoyage').value,
+                hebergement: document.getElementById('hebergement').value,
+                prise_en_charge: "autonome",
+                assurance_voyage: document.getElementById('assuranceVoyage').value === 'true'
+            };
+
+            const resultat = calculerProfilageAvance(profil, demande);
+            afficherResultatsProfilage(resultat);
+        }
+
+        function calculerProfilageAvance(profil, demande) {
+            const config = DESTINATION_CONFIG[demande.destination];
+            const typeConfig = config ? config.types[demande.type_visa] : {};
+
+            // Calcul des scores par axe (0-100)
+            const scores = {
+                identite: calculerScoreIdentite(profil),
+                finances: calculerScoreFinances(profil, typeConfig),
+                emploi_ou_etudes: calculerScoreEmploi(profil),
+                historique_voyages: calculerScoreVoyages(profil, demande.destination),
+                attaches_locales: calculerScoreAttaches(profil),
+                coherence_projet: calculerScoreCoherence(profil, demande),
+                sponsor: calculerScoreSponsor(profil),
+                conformite_formelle: calculerScoreConformite(profil, demande, typeConfig),
+                risque_general: calculerScoreRisque(profil, demande)
+            };
+
+            // Score global pondéré
+            const scoreGlobal = Math.round(
+                scores.identite * 0.10 +
+                scores.finances * 0.20 +
+                scores.emploi_ou_etudes * 0.15 +
+                scores.historique_voyages * 0.10 +
+                scores.attaches_locales * 0.10 +
+                scores.coherence_projet * 0.10 +
+                scores.sponsor * 0.10 +
+                scores.conformite_formelle * 0.10 +
+                (100 - scores.risque_general) * 0.05
+            );
+
+            // Déterminer le verdict
+            let verdict, couleur;
+            if (scoreGlobal >= 75) {
+                verdict = "favorable";
+                couleur = "vert";
+            } else if (scoreGlobal >= 60) {
+                verdict = "mitige";
+                couleur = "orange";
+            } else {
+                verdict = "defavorable";
+                couleur = "rouge";
+            }
+
+            // Analyser les points forts/faibles
+            const { raisonsPositives, raisonsNegatives, redFlags } = analyserRaisons(scores, profil, demande, typeConfig);
+
+            // Générer les améliorations
+            const ameliorations = genererAmeliorations(scores, profil, demande, typeConfig);
+
+            // Générer la checklist
+            const { obligatoires, optionnelles } = genererChecklist(demande.destination, demande.type_visa, typeConfig);
+
+            return {
+                profilage: {
+                    destination: demande.destination,
+                    type_visa: demande.type_visa,
+                    score_eligibilite: scoreGlobal,
+                    verdict: verdict,
+                    couleur: couleur,
+                    raisons_cle: [...raisonsPositives, ...raisonsNegatives],
+                    red_flags: redFlags
+                },
+                axes_scores: scores,
+                pieces_probables: {
+                    obligatoires: obligatoires,
+                    optionnelles: optionnelles
+                },
+                ameliorations: ameliorations,
+                procedures_resume: {
+                    etapes: ["Préparer pièces","Prendre RDV/biométrie si applicable","Dépôt dossier","Attente décision","Récupération passeport"],
+                    sla_indicatif_jours: typeConfig.sla_indicatif_jours || 15,
+                    centre_traitement: config?.Schengen ? "VFS Global/TLS" : "Ambassade/Consulat",
+                    details_type: typeConfig.sous_type || typeConfig.categorie || demande.type_visa
+                },
+                legal: "PSI Africa assiste et ne délivre pas de visas. Décision par ambassades/consulats. Frais d'assistance non remboursables après lancement.",
+                meta: { version_regles: "v1.0", timestamp: new Date().toISOString(), policy_ok: true }
+            };
+        }
+
+        // Fonctions de calcul des scores par axe
+        function calculerScoreIdentite(profil) {
+            let score = 80; // Base
+            if (profil.identite.nationalite === "Côte d'Ivoire") score += 10;
+            if (calculerAge(profil.identite.date_naissance) >= 25 && calculerAge(profil.identite.date_naissance) <= 55) score += 10;
+            return Math.min(100, score);
+        }
+
+        function calculerScoreFinances(profil, typeConfig) {
+            let score = 0;
+            const fondsMin = typeConfig.fonds_min_fcfa || 1000000;
+            
+            // Score basé sur le solde vs minimum requis
+            const ratioFonds = profil.banque.solde_moyen_3m_fcfa / fondsMin;
+            if (ratioFonds >= 3) score += 40;
+            else if (ratioFonds >= 2) score += 30;
+            else if (ratioFonds >= 1.5) score += 20;
+            else if (ratioFonds >= 1) score += 10;
+            
+            // Score basé sur les revenus
+            if (profil.emploi.revenu_mensuel_fcfa >= 1000000) score += 30;
+            else if (profil.emploi.revenu_mensuel_fcfa >= 500000) score += 20;
+            else if (profil.emploi.revenu_mensuel_fcfa >= 300000) score += 10;
+            
+            // Bonus mouvements réguliers
+            if (profil.banque.mouvements_reguliers) score += 15;
+            
+            // Bonus preuves fonds
+            if (profil.banque.preuves_fonds !== "aucune") score += 15;
+            
+            return Math.min(100, score);
+        }
+
+        function calculerScoreEmploi(profil) {
+            let score = 0;
+            const { statut, anciennete_mois } = profil.emploi;
+            
+            // Score selon statut
+            switch(statut) {
+                case "salarie": case "fonctionnaire": score += 40; break;
+                case "entrepreneur": score += 35; break;
+                case "etudiant": score += 25; break;
+                case "retraite": score += 30; break;
+                case "sans_emploi": score += 5; break;
+            }
+            
+            // Bonus ancienneté
+            if (anciennete_mois >= 24) score += 25;
+            else if (anciennete_mois >= 12) score += 15;
+            else if (anciennete_mois >= 6) score += 10;
+            
+            // Bonus cohérence emploi/revenus
+            if (profil.emploi.employeur && profil.emploi.poste) score += 15;
+            
+            // Bonus revenus réguliers
+            if (profil.emploi.revenu_mensuel_fcfa > 0) score += 20;
+            
+            return Math.min(100, score);
+        }
+
+        function calculerScoreVoyages(profil, destination) {
+            let score = 30; // Base pour absence d'historique négatif
+            const { historique, visas_anterieurs } = profil.voyages;
+            
+            // Bonus voyages antérieurs
+            if (historique.length >= 3) score += 25;
+            else if (historique.length >= 1) score += 15;
+            
+            // Bonus visas obtenus
+            if (visas_anterieurs.length >= 2) score += 20;
+            else if (visas_anterieurs.length >= 1) score += 10;
+            
+            // Bonus spécifique selon destination
+            if (DESTINATION_CONFIG[destination]?.Schengen && visas_anterieurs.includes("Schengen")) score += 15;
+            if (destination === "USA" && visas_anterieurs.includes("USA")) score += 15;
+            if (destination === "Canada" && visas_anterieurs.includes("Canada")) score += 15;
+            
+            return Math.min(100, score);
+        }
+
+        function calculerScoreAttaches(profil) {
+            let score = 0;
+            const { biens, attaches_familiales, engagements } = profil.liens_local;
+            
+            // Score logement
+            if (biens === "proprietaire") score += 30;
+            else if (biens === "location") score += 20;
+            else score += 10;
+            
+            // Score famille
+            if (attaches_familiales) score += 25;
+            
+            // Score engagements
+            switch(engagements) {
+                case "contrat_travail": score += 30; break;
+                case "entreprise": score += 25; break;
+                case "etudes": score += 20; break;
+                default: score += 5; break;
+            }
+            
+            // Bonus situation familiale stable
+            if (profil.etat_civil.statut === "marie") score += 15;
+            
+            return Math.min(100, score);
+        }
+
+        function calculerScoreCoherence(profil, demande) {
+            let score = 60; // Base
+            
+            // Cohérence durée/type
+            if (demande.type_visa === "Tourisme" && demande.duree_prevue_jours <= 30) score += 15;
+            if (demande.type_visa === "Affaires" && demande.duree_prevue_jours <= 14) score += 15;
+            
+            // Cohérence financière
+            const coutEstimee = demande.duree_prevue_jours * 50000; // 50k FCFA/jour
+            if (profil.banque.solde_moyen_3m_fcfa >= coutEstimee * 3) score += 15;
+            
+            // Cohérence hébergement
+            if (demande.hebergement !== "hotel" || demande.duree_prevue_jours > 90) score += 10;
+            
+            return Math.min(100, score);
+        }
+
+        function calculerScoreSponsor(profil) {
+            if (!profil.sponsor.existe) return 50; // Neutre si pas de sponsor
+            
+            let score = 40;
+            
+            // Score selon lien
+            switch(profil.sponsor.lien) {
+                case "famille": score += 25; break;
+                case "entreprise": score += 30; break;
+                case "ami": score += 15; break;
+            }
+            
+            // Score selon capacité
+            switch(profil.sponsor.capacite_financiere) {
+                case "fort": score += 25; break;
+                case "moyen": score += 15; break;
+                case "faible": score += 5; break;
+            }
+            
+            return Math.min(100, score);
+        }
+
+        function calculerScoreConformite(profil, demande, typeConfig) {
+            let score = 50; // Base
+            
+            // Assurance voyage
+            if (typeConfig.assurance_obligatoire) {
+                if (demande.assurance_voyage) score += 25;
+                else score -= 15;
+            } else if (demande.assurance_voyage) {
+                score += 10;
+            }
+            
+            // Preuves fonds
+            if (profil.banque.preuves_fonds === "releves_6m") score += 20;
+            else if (profil.banque.preuves_fonds === "releves_3m") score += 15;
+            else if (profil.banque.preuves_fonds === "attestation_banque") score += 10;
+            
+            // Cohérence documents emploi
+            if (profil.emploi.employeur && profil.emploi.poste) score += 15;
+            
+            return Math.min(100, score);
+        }
+
+        function calculerScoreRisque(profil, demande) {
+            let risque = 0; // 0 = pas de risque, 100 = très risqué
+            
+            // Risques financiers
+            const ratioRevenuSolde = profil.emploi.revenu_mensuel_fcfa * 6 / profil.banque.solde_moyen_3m_fcfa;
+            if (ratioRevenuSolde > 3) risque += 20; // Incohérence revenus/solde
+            
+            // Risques emploi
+            if (profil.emploi.statut === "sans_emploi" && !profil.sponsor.existe) risque += 30;
+            if (profil.emploi.anciennete_mois < 3) risque += 15;
+            
+            // Risques voyage
+            if (profil.voyages.historique.length === 0 && demande.destination === "USA") risque += 20;
+            
+            // Risques âge/situation
+            const age = calculerAge(profil.identite.date_naissance);
+            if (age < 21 || age > 65) risque += 10;
+            
+            return Math.min(100, risque);
+        }
+
+        function calculerAge(dateNaissance) {
+            const today = new Date();
+            const birthDate = new Date(dateNaissance);
+            let age = today.getFullYear() - birthDate.getFullYear();
+            const monthDiff = today.getMonth() - birthDate.getMonth();
+            if (monthDiff < 0 || (monthDiff === 0 && today.getDate() < birthDate.getDate())) {
+                age--;
+            }
+            return age;
+        }
+
+        function analyserRaisons(scores, profil, demande, typeConfig) {
+            const raisonsPositives = [];
+            const raisonsNegatives = [];
+            const redFlags = [];
+            
+            // Analyser chaque axe
+            if (scores.finances >= 70) raisonsPositives.push("Situation financière solide");
+            else if (scores.finances < 50) raisonsNegatives.push("Fonds insuffisants");
+            
+            if (scores.emploi_ou_etudes >= 70) raisonsPositives.push("Situation professionnelle stable");
+            else if (scores.emploi_ou_etudes < 50) raisonsNegatives.push("Situation professionnelle précaire");
+            
+            if (scores.historique_voyages >= 60) raisonsPositives.push("Historique voyages positif");
+            else raisonsNegatives.push("Aucun voyage antérieur");
+            
+            if (scores.attaches_locales >= 70) raisonsPositives.push("Fortes attaches locales");
+            else if (scores.attaches_locales < 50) raisonsNegatives.push("Attaches locales faibles");
+            
+            // Red flags spécifiques
+            if (typeConfig.assurance_obligatoire && !demande.assurance_voyage) {
+                redFlags.push("Assurance voyage obligatoire manquante");
+            }
+            
+            if (scores.risque_general > 60) {
+                redFlags.push("Incohérences dans le dossier");
+            }
+            
+            return { raisonsPositives, raisonsNegatives, redFlags };
+        }
+
+        function genererAmeliorations(scores, profil, demande, typeConfig) {
+            const ameliorations = [];
+            
+            if (typeConfig.assurance_obligatoire && !demande.assurance_voyage) {
+                ameliorations.push({
+                    action: "Souscrire assurance voyage",
+                    impact_points: "+10"
+                });
+            }
+            
+            if (scores.finances < 70) {
+                ameliorations.push({
+                    action: "Augmenter solde bancaire (3 mois)",
+                    impact_points: "+12"
+                });
+            }
+            
+            if (profil.banque.preuves_fonds === "aucune") {
+                ameliorations.push({
+                    action: "Fournir relevés bancaires 6 mois",
+                    impact_points: "+8"
+                });
+            }
+            
+            if (!profil.emploi.employeur) {
+                ameliorations.push({
+                    action: "Attestation employeur détaillée",
+                    impact_points: "+6"
+                });
+            }
+            
+            if (scores.historique_voyages < 50) {
+                ameliorations.push({
+                    action: "Renforcer justificatifs retour",
+                    impact_points: "+5"
+                });
+            }
+            
+            return ameliorations.slice(0, 5); // Maximum 5 améliorations
+        }
+
+        function genererChecklist(destination, typeVisa, typeConfig) {
+            const obligatoires = [
+                "Passeport valide (6 mois minimum)",
+                "Formulaire de demande de visa",
+                "Photos d'identité format requis",
+                "Relevés bancaires 3-6 mois",
+                "Attestation employeur ou preuve d'activité"
+            ];
+            
+            const optionnelles = [
+                "Extraits d'actes (naissance, mariage)",
+                "Preuves d'attaches locales",
+                "Historique voyages antérieurs"
+            ];
+            
+            // Ajouts spécifiques selon destination
+            if (DESTINATION_CONFIG[destination]?.Schengen) {
+                obligatoires.push("Assurance voyage Schengen");
+                obligatoires.push("Preuve d'hébergement/invitation");
+            }
+            
+            if (destination === "USA") {
+                obligatoires.splice(1, 1, "Formulaire DS-160");
+                obligatoires.push("Récépissé paiement frais MRV");
+            }
+            
+            if (destination === "Canada") {
+                obligatoires.push("Biométrie (si requise)");
+                optionnelles.push("Examen médical (selon durée)");
+            }
+            
+            if (typeConfig.invitation_entreprise) {
+                obligatoires.push("Lettre d'invitation entreprise");
+            }
+            
+            if (typeConfig.preuve_admission) {
+                obligatoires.push("Lettre d'admission/I-20");
+            }
+            
+            return { obligatoires, optionnelles };
+        }
+
+        function afficherResultatsProfilage(resultat) {
+            const html = `
+                <div class="card">
+                    <div class="card-header">🎯 Résultats du Profilage - ${resultat.profilage.destination} ${resultat.profilage.type_visa}</div>
+                    
+                    <div class="grid-2">
+                        <div>
+                            <div class="verdict-badge verdict-${resultat.profilage.verdict}">
+                                <div style="font-size: 2rem; margin-bottom: 0.5rem;">
+                                    ${resultat.profilage.score_eligibilite}/100
+                                </div>
+                                <div>${resultat.profilage.verdict.toUpperCase()}</div>
+                            </div>
+                            
+                            <h4>🔍 Points Clés</h4>
+                            <ul>
+                                ${resultat.profilage.raisons_cle.map(raison => `<li>${raison}</li>`).join('')}
+                            </ul>
+                            
+                            ${resultat.profilage.red_flags.length > 0 ? `
+                                <h4 style="color: #e74c3c;">🚨 Alertes</h4>
+                                <ul style="color: #e74c3c;">
+                                    ${resultat.profilage.red_flags.map(flag => `<li>${flag}</li>`).join('')}
+                                </ul>
+                            ` : ''}
+                        </div>
+                        
+                        <div>
+                            <h4>📊 Scores Détaillés</h4>
+                            ${Object.entries(resultat.axes_scores).map(([axe, score]) => `
+                                <div style="margin: 0.5rem 0;">
+                                    <div style="display: flex; justify-content: space-between;">
+                                        <span>${axe.replace(/_/g, ' ')}</span>
+                                        <strong>${score}/100</strong>
+                                    </div>
+                                    <div class="score-bar">
+                                        <div class="score-fill ${score >= 75 ? 'vert' : score >= 60 ? 'orange' : 'rouge'}" style="width: ${score}%"></div>
+                                    </div>
+                                </div>
+                            `).join('')}
+                        </div>
+                    </div>
+                </div>
+
+                ${resultat.ameliorations.length > 0 ? `
+                    <div class="card">
+                        <div class="card-header">🚀 Actions d'Amélioration</div>
+                        ${resultat.ameliorations.map(amelioration => `
+                            <div class="amelioration-item">
+                                <strong>${amelioration.action}</strong>
+                                <span style="float: right; color: #27ae60; font-weight: bold;">${amelioration.impact_points}</span>
+                            </div>
+                        `).join('')}
+                    </div>
+                ` : ''}
+
+                <div class="grid-2">
+                    <div class="card">
+                        <div class="card-header">📋 Checklist Documents</div>
+                        <div class="checklist-section">
+                            <h5 class="checklist-obligatoire">Documents Obligatoires</h5>
+                            <ul>
+                                ${resultat.pieces_probables.obligatoires.map(doc => `<li class="checklist-obligatoire">${doc}</li>`).join('')}
+                            </ul>
+                        </div>
+                        <div class="checklist-section">
+                            <h5 class="checklist-optionnel">Documents Optionnels</h5>
+                            <ul>
+                                ${resultat.pieces_probables.optionnelles.map(doc => `<li class="checklist-optionnel">${doc}</li>`).join('')}
+                            </ul>
+                        </div>
+                        <button class="btn btn-primary" onclick="genererChecklistPDF('${resultat.profilage.destination}', '${resultat.profilage.type_visa}')">📄 Télécharger Checklist PDF</button>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-header">⚙️ Procédure & Délais</div>
+                        <p><strong>Type détaillé:</strong> ${resultat.procedures_resume.details_type}</p>
+                        <p><strong>Centre de traitement:</strong> ${resultat.procedures_resume.centre_traitement}</p>
+                        <p><strong>Délai indicatif:</strong> ${resultat.procedures_resume.sla_indicatif_jours} jours</p>
+                        
+                        <h5>Étapes</h5>
+                        <ol>
+                            ${resultat.procedures_resume.etapes.map(etape => `<li>${etape}</li>`).join('')}
+                        </ol>
+                        
+                        ${resultat.profilage.verdict === 'favorable' ? `
+                            <button class="btn btn-success" onclick="creerDossierDepuisProfilage('${resultat.profilage.destination}', '${resultat.profilage.type_visa}')">
+                                🎯 Créer Dossier
+                            </button>
+                        ` : ''}
+                    </div>
+                </div>
+
+                <div class="alert alert-warning">
+                    <small>${resultat.legal}</small>
+                </div>
+            `;
+
+            document.getElementById('resultatsProfilage').innerHTML = html;
+            document.getElementById('resultatsProfilage').style.display = 'block';
+        }
+
+        function genererChecklistPDF(destination, typeVisa) {
+            // Simulation de génération PDF
+            showToast('📄 Génération de la checklist PDF...');
+            setTimeout(() => {
+                showToast('✅ Checklist PDF générée !');
+            }, 2000);
+        }
+
+        function creerDossierDepuisProfilage(destination, typeVisa) {
+            const clientId = parseInt(document.getElementById('profilageClient').value);
+            if (clientId) {
+                creerDossier(clientId, destination, typeVisa);
+                showTab('dossiers');
+            }
+        }
+    </script>
+</body>
+</html>
